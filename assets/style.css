@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #111827;
+    --muted: #667085;
+    --paper: #f5f7fb;
+    --panel: #ffffff;
+    --line: #e5eaf1;
+    --orange: #ff7958;
+    --orange-dark: #e96242;
+    --blue: #507ff0;
+    --navy: #172033;
+    --shadow: 0 18px 40px rgba(27, 42, 72, .09);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    min-width: 320px;
+    margin: 0;
+    color: var(--ink);
+    background: radial-gradient(circle at 8% 0%, rgba(255, 121, 88, .09), transparent 28%), var(--paper);
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { cursor: pointer; }
+
+a:focus-visible {
+    outline: 3px solid rgba(80, 127, 240, .35);
+    outline-offset: 4px;
+}
+
+.App-Container {
+    width: min(1180px, calc(100% - 64px));
+    margin: 0 auto;
+}
+
+.top-bar-navigation {
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    min-height: 82px;
+    border-bottom: 1px solid var(--line);
+}
+
+.top-bar-navigation-item {
+    position: relative;
+    margin-left: 28px;
+    padding: 8px 0;
+    color: var(--muted);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.top-bar-navigation-item:hover { color: var(--ink); }
+
+.top-bar-navigation-item:hover::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--orange);
+    content: '';
+}
+
+.section-eyebrow {
+    margin: 0 0 14px;
+    color: var(--orange);
+    font: 500 10px 'Manrope', 'Segoe UI', sans-serif;
+    letter-spacing: .16em;
+}
+
+.Main-Content { padding: 58px 0 70px; }
+
+.content-heading { margin-bottom: 24px; }
+
+.section-eyebrow { color: var(--muted); }
+
+.content-heading h1 {
+    margin: 0;
+    font-size: clamp(28px, 4vw, 42px);
+    letter-spacing: -.055em;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 38px;
+}
+
+.card-container h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 2px;
+    color: var(--muted);
+    font: 500 11px 'Manrope', 'Segoe UI', sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.main-card {
+    position: relative;
+    min-height: 210px;
+    padding: 28px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: #fff;
+    background: var(--orange);
+    box-shadow: var(--shadow);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.main-card::after {
+    position: absolute;
+    right: -42px;
+    bottom: -58px;
+    width: 150px;
+    height: 150px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 50%;
+    content: '';
+}
+
+.card-container:nth-child(2) .main-card:last-of-type { background: var(--blue); }
+.card-container:nth-of-type(3) .main-card:first-of-type { background: var(--navy); }
+.card-container:nth-of-type(3) .main-card:last-of-type { background: #8b78d6; }
+
+.main-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 22px 42px rgba(27, 42, 72, .17);
+}
+
+.main-card p {
+    max-width: 260px;
+    margin: 16px 0 26px;
+    color: rgba(255, 255, 255, .76);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+
+.main-card a {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, .28);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-decoration: none;
+}
+
+.main-card a::after { content: '→'; font-size: 20px; line-height: 12px; }
+
+@media (max-width: 700px) {
+    .App-Container { width: min(100% - 36px, 560px); }
+    .top-bar-navigation { min-height: 72px; }
+    .Main-Content { padding-top: 48px; }
+    .card-container { grid-template-columns: 1fr; margin-top: 30px; }
+    .main-card { min-height: 190px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+}
