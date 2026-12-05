@@ -3,11 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/about.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>About the Team · OS Scheduling Simulator</title>
 </head>
 <body>
-    About us
+    <div class="App-Container">
+        <nav class="top-bar-navigation" aria-label="Main navigation">
+            <a class="top-bar-navigation-item" href="../index.html">Menu</a>
+            <a class="top-bar-navigation-item" href="about.html" aria-current="page">About Us</a>
+        </nav>
+
+        <main class="Main-Content about-content">
+            <header class="about-intro">
+                <p class="section-eyebrow">ICS26012 · OPERATING SYSTEMS</p>
+                <div class="team-meta" aria-label="Class and Section">
+                    <div><span>Section</span><strong>3ITD</strong></div>
+                </div>
+            </header>
+
+            <section class="team-section" aria-labelledby="team-heading">
+                <div class="team-section-heading">
+                    <div>
+                        <h2 id="team-heading">Our group</h2>
+                    </div>
+                </div>
+
+                <div class="team-list">
+                    <article class="team-member">
+                        <span class="member-number">01</span>
+                        <div class="member-details"><h3>Nicolas Martin Obra</h3><p>C-SCAN</p></div>
+                        <span class="member-role">Group Leader</span>
+                    </article>
+                    <article class="team-member">
+                        <span class="member-number">02</span>
+                        <div class="member-details"><h3>Dean Angelo Lirio</h3><p>FCFS</p></div>
+                        <span class="member-role">Documentation Lead</span>
+                    </article>
+                    <article class="team-member">
+                        <span class="member-number">03</span>
+                        <div class="member-details"><h3>Jon Benedict Quirino</h3><p>NON-PREEMPTIVE PRIO</p></div>
+                        <span class="member-role">Video Lead</span>
+                    </article>
+                    <article class="team-member">
+                        <span class="member-number">04</span>
+                        <div class="member-details"><h3>Keyt Angela Amigleo</h3><p>LOOK</p></div>
+                        <span class="member-role">Testing Lead</span>
+                    </article>
+                </div>
+            </section>
+
+            <footer class="about-footer">
+                <p>CPU &amp; Disk Scheduling Simulator</p>
+                <button class="back-menu-button" type="button" onclick="returnToMenu()"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back to Main Menu</button>
+            </footer>
+        </main>
+    </div>
+    <script>
+        function returnToMenu() {
+            if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
+                window.history.back();
+            } else {
+                window.location.replace('../index.html');
+            }
+        }
+    </script>
 </body>
-<script src="/core/main.js"></script>
-<script src="/core/route.js"></script>
 </html>

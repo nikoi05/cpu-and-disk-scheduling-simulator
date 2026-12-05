@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>OS Scheduling Simulator</title>
     <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 <body>
     <div class="App-Container">
@@ -15,19 +16,19 @@
         <div class="Main-Content">
             <div class="content-heading">
                 <p class="section-eyebrow">SIMULATION MODULES</p>
-                <h1>Choose a scheduling algorithm</h1>
+                <h1>Choose a scheduling Algorithm</h1>
             </div>
             <div class="card-container">
                 <h2>CPU Scheduling</h2>
                  <div class="main-card">
                 FCFS
                 <p>description</p>
-                <a onclick="schedulingRoute('fcfs')">Open Simulation</a>
+                <a onclick="schedulingRoute('fcfs')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="main-card">
                 PRIO
                 <p>description</p>
-                <a onclick="schedulingRoute('prio')">Open Simulation</a>
+                <a onclick="schedulingRoute('prio')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             </div>
            
@@ -36,12 +37,12 @@
                   <div class="main-card">
                 LOOK
                 <p>description</p>
-                <a onclick="schedulingRoute('look')">Open Simulation</a>
+                <a onclick="schedulingRoute('look')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="main-card">
                 C-SCAN
-                <p>description</p>
-                <a onclick="schedulingRoute('c-scan')"  >Open Simulation</a>
+                <p>Sweeps the read/write head in one direction to the physical disk boundary (0 or N − 1), jumps to the opposite end, and continues servicing requests in the same direction.</p>
+                <a onclick="schedulingRoute('c-scan')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             </div>
           

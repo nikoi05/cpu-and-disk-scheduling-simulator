@@ -130,6 +130,10 @@ a:focus-visible {
     border-radius: 50%;
     content: '';
 }
+.main-card p{
+    max-width: 100%;
+}
+
 
 .card-container:nth-child(2) .main-card:last-of-type { background: var(--blue); }
 .card-container:nth-of-type(3) .main-card:first-of-type { background: var(--navy); }
@@ -141,7 +145,8 @@ a:focus-visible {
 }
 
 .main-card p {
-    max-width: 260px;
+    width: 100%;
+    max-width: none;
     margin: 16px 0 26px;
     color: rgba(255, 255, 255, .76);
     font-size: 12px;
@@ -166,7 +171,7 @@ a:focus-visible {
     text-decoration: none;
 }
 
-.main-card a::after { content: '→'; font-size: 20px; line-height: 12px; }
+.main-card a i { font-size: 15px; }
 
 @media (max-width: 700px) {
     .App-Container { width: min(100% - 36px, 560px); }
@@ -180,3 +185,4 @@ a:focus-visible {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
