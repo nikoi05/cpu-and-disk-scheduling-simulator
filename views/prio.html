@@ -1,13 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    prio
-</body>
-<script src="/core/main.js"></script>
-<script src="/core/route.js"></script>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Priority (Preemptive) - OS Scheduling Simulator</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+      .lbl { display: block; font-size: 11px; font-weight: 700; color: #475467; letter-spacing: 0.03em; }
+      .lbl span { color: #ff7958; }
+      .prow { display: grid; grid-template-columns: repeat(4, 1fr) 30px; gap: 8px; margin-bottom: 8px; align-items: center; }
+      .prow input { width: 100%; box-sizing: border-box; padding: 10px; background: #f9fafb; border: 1px solid #e5eaf1; border-radius: 8px; font-family: inherit; font-size: 13px; }
+      .prow .del { background: transparent; border: none; color: #98a2b3; cursor: pointer; font-size: 14px; }
+      .prow .del:hover { color: #dc2626; }
+      .colhead { display: grid; grid-template-columns: repeat(4, 1fr) 30px; gap: 8px; margin: 10px 0 8px; font-size: 11px; font-weight: 700; color: #475467; letter-spacing: 0.03em; }
+      .card { border: 1px solid #e5eaf1; border-radius: 12px; padding: 16px 18px; background: #fff; }
+      .card .t { font-size: 12px; font-weight: 700; color: #475467; }
+      .card .v { font-size: 24px; font-weight: 800; margin-top: 12px; }
+      .ghost { padding: 14px 18px; background: transparent; border: none; font-family: inherit; font-size: 13px; font-weight: 800; color: #344054; cursor: pointer; }
+      .mtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+      .mtable th { text-align: left; font-size: 11px; letter-spacing: 0.03em; color: #475467; padding: 10px 12px; border-bottom: 1px solid #e5eaf1; }
+      .mtable td { padding: 10px 12px; border-bottom: 1px solid #f2f4f7; font-weight: 600; }
+      .mtable tr:last-child td { border-bottom: none; }
+    </style>
+  </head>
+  <body>
+    <div class="App-Container" style="padding: 30px 0 60px">
+      <!-- Header -->
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap">
+        <div style="max-width: 780px">
+          <h1 style="margin: 0 0 16px; font-size: 52px; letter-spacing: -0.05em">Priority</h1>
+          <p style="margin: 0; color: #667085; font-size: 15px; line-height: 1.8">
+            <b style="color: #344054">Priority (Preemptive)</b> is a CPU scheduling algorithm that gives the CPU to
+            the ready process with the highest priority, where a lower number means a higher priority. If a new
+            process arrives with a strictly higher priority than the one running, it takes the CPU right away and the
+            running process returns to the ready queue. Ties go to the earlier arrival, then the lower PID.
+          </p>
+        </div>
+        <button
+          onclick="route('0')"
+          style="display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; background: #fff; border: 1px solid #e5eaf1; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer"
+        >
+          <i class="fa-solid fa-arrow-left" style="color: #e96242"></i> Return to Home
+        </button>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px; align-items: flex-start">
+
+        <div style="flex: 0 0 410px; max-width: 100%; background: #fff; border: 1px solid #e5eaf1; border-radius: 20px; padding: 30px; box-shadow: 0 18px 40px rgba(27, 42, 72, 0.07)">
+          <h2 style="margin: 0 0 22px; font-size: 16px">Simulation Input</h2>
+
+          <label class="lbl">PROCESSES <span>*</span></label>
+          <div class="colhead"><div>PID</div><div>ARRIVAL</div><div>BURST</div><div>PRIORITY</div><div></div></div>
+          <div id="rows"></div>
+          <button id="btnAdd" class="ghost" style="padding: 8px 0; margin-bottom: 6px">
+            <i class="fa-solid fa-plus" style="color: #e96242"></i> Add Process
+          </button>
+          <p style="margin: 0 0 22px; font-size: 12px; color: #667085; line-height: 1.6">
+            Up to 20 processes. Lower priority number = higher priority. Times are whole numbers starting at 0.
+          </p>
+
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap">
+            <button id="btnRun" style="padding: 14px 28px; background: #ff7958; color: #fff; border: none; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer">Simulate</button>
+            <button id="btnReset" class="ghost">Reset</button>
+            <button id="btnSample" class="ghost">Sample Data</button>
+          </div>
+          <p id="message" style="margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: #dc2626"></p>
+        </div>
+
+
+        <div style="flex: 1 1 560px; min-width: 0; background: #fff; border: 1px solid #e5eaf1; border-radius: 20px; padding: 30px; box-shadow: 0 18px 40px rgba(27, 42, 72, 0.07)">
+          <h2 style="margin: 0 0 22px; font-size: 16px">Simulation Results</h2>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+            <div class="card"><div class="t">Average Waiting Time:</div><div id="outWT" class="v">0</div></div>
+            <div class="card"><div class="t">Average Turnaround Time:</div><div id="outTAT" class="v">0</div></div>
+            <div class="card"><div class="t">Average Response Time:</div><div id="outRT" class="v">0</div></div>
+            <div class="card"><div class="t">CPU Utilization:</div><div id="outUtil" class="v">-</div></div>
+            <div class="card"><div class="t">Throughput:</div><div id="outThru" class="v">-</div></div>
+          </div>
+
+          <div class="card" style="margin-top: 14px">
+            <div class="t">Execution Order:</div>
+            <div id="outSeq" style="font-size: 15px; font-weight: 700; margin-top: 12px; line-height: 1.7; word-break: break-word">-</div>
+          </div>
+
+          <h2 style="margin: 30px 0 14px; font-size: 16px">Process Metrics</h2>
+          <div id="metricTable" style="border: 1px solid #e5eaf1; border-radius: 12px; padding: 8px 12px; background: #fff; overflow-x: auto"></div>
+
+          <h2 style="margin: 30px 0 14px; font-size: 16px">Gantt Chart</h2>
+          <div id="chart" style="min-height: 150px; background: #fafbfd; border: 1px solid #e5eaf1; border-radius: 16px; padding: 16px; overflow-x: auto"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script src="/core/main.js"></script>
+  <script src="/core/route.js"></script>
+  <script src="/algorithm_modules/prio.js"></script>
 </html>
