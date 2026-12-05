@@ -4,6 +4,24 @@
     padding-top: 66px; 
 }
 
+.about-intro-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.about-intro-top-row .section-eyebrow {
+    margin-bottom: 0;
+}
+
+.about-intro .section-eyebrow {
+    color: var(--ink);
+    font-size: clamp(22px, 2.8vw, 30px);
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
 .team-meta 
 { 
     display: flex; 
@@ -28,8 +46,9 @@
 
 .team-meta strong 
 { 
-    font-size: 15px;
-    font-weight: 700;
+    font-size: clamp(18px, 2vw, 23px);
+    font-weight: 800;
+    letter-spacing: -.025em;
 }
 
 .team-section 
@@ -114,39 +133,16 @@
     font-size: 11px;
 }
 
-.back-menu-button 
-{ 
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    min-height: 44px;
-    padding: 0 16px;
-    border: 1px solid #d0d5dd;
-    border-radius: 8px;
-    color: var(--ink);
-    background: #fff;
-    font: 700 12px 'Manrope', 'Segoe UI', sans-serif;
-    cursor: pointer;
-    transition: border-color .2s ease, background .2s ease;
-}
-
-.back-menu-button:hover 
-{ 
-    border-color: #98a2b3;
-    background: #f9fafb;
-}
-
-.back-menu-button i 
-{ 
-    color: var(--orange-dark);
-    font-size: 13px;
-}
-
 @media (max-width: 600px) 
 {
     .about-content 
     { 
         padding-top: 46px;
+    }
+
+    .about-intro-top-row {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .team-section 

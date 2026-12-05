@@ -69,6 +69,33 @@ a:focus-visible {
     content: '';
 }
 
+.return-to-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    color: var(--ink);
+    background: #fff;
+    font: 700 12px 'Manrope', 'Segoe UI', sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.return-to-home:hover {
+    border-color: #98a2b3;
+    color: var(--ink);
+    background: #f9fafb;
+}
+
+.return-to-home i {
+    color: var(--orange-dark);
+    font-size: 13px;
+}
+
 .section-eyebrow {
     margin: 0 0 14px;
     color: var(--orange);
