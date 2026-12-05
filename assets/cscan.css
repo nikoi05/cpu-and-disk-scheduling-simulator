@@ -2,6 +2,7 @@
     display: grid;
     grid-template-columns: minmax(270px, .8fr) minmax(0, 1.7fr);
     gap: 20px;
+    align-items: start;
     padding-top: 48px;
 }
 
@@ -48,6 +49,7 @@
 
 .Simulation-Ccontent {
     grid-column: 1;
+    align-self: start;
     padding: 26px;
 }
 
@@ -214,6 +216,10 @@
     background: #fbfcfe;
 }
 
+.results-item-wide {
+    grid-column: 1 / -1;
+}
+
 .results-label {
     color: var(--muted);
     font-size: 11px;
@@ -228,7 +234,6 @@
 }
 
 #cscan-seek-sequence {
-    grid-column: 1 / -1;
     font-size: 14px;
 }
 
@@ -251,8 +256,13 @@
 #cscan-visualization-canvas {
     display: block;
     width: 100%;
-    max-width: 100%;
-    height: auto;
+    min-height: 260px;
+    overflow-x: auto;
+}
+
+#cscan-visualization-canvas svg {
+    display: block;
+    max-width: none;
 }
 
 .result-table-wrap {

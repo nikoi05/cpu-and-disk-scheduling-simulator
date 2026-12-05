@@ -19,7 +19,7 @@
             <div class="cscan-heading">
                 <div class="Main-Content-Header">
                     <div class="cscan-title-row">
-                        <h1>C-SCAN</h1>
+                        <h1>Circular SCAN (C-SCAN)</h1>
                         <a class="return-to-home" onclick="route('0')"><i class="fa-solid fa-arrow-left"></i>Return to Main Menu</a>
                     </div>
                     <p class="c-scan-desc"><span><b>C-SCAN (Circular SCAN) </b></span>is a disk scheduling algorithm where the disk head moves in one direction, processing requests along the way. Once it reaches the end of the disk, it returns to the beginning and continues servicing requests in the same direction. Its purpose is to provide a more uniform waitim times and efficient disk scheduling.</p>
@@ -44,7 +44,6 @@
                     <div class="Label">
                         <label for="cscan-initialDirection">Initial Direction<span class="required">*</span></label>
                         <select id="cscan-initialDirection" required>
-                            <option value="">Select Direction</option>
                             <option value="right">Up /higher cylinders</option>
                             <option value="left">Down /lower cylinders</option>
                         </select>
@@ -79,14 +78,14 @@
                         <span class="results-label">Request Served</span>
                         <span id="cscan-requests-served" class="results-value">0</span>
                     </div>
-                    <div class="results-item">
+                    <div class="results-item results-item-wide">
                         <span class="results-label">Seek Sequence:</span>
                         <span id="cscan-seek-sequence" class="results-value"></span>
                     </div>
                     <div class="result-visual">
                         <div class="result-visual-title">Seek Sequence Visualization</div>
                         <div class="result-visual-content">
-                            <canvas id="cscan-visualization-canvas" width="800" height="400"></canvas>
+                            <div id="cscan-visualization-canvas"></div>
                         </div>
                     </div>
                     <div class="result-table">
@@ -99,11 +98,10 @@
                                         <th>From</th>
                                         <th>To</th>
                                         <th>Distance</th>
-                                        <th>Event Note</th>
+                                        <th>Type</th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <!-- Table rows will be dynamically generated here -->
+                                <tbody id="MovementTable">
                                 </tbody>
                             </table>
                         </div>
@@ -119,5 +117,5 @@
 </body>
 <script src="/core/main.js"></script>
 <script src="/core/route.js"></script>
-<script src="/core/cscan.js"></script>
+<script type="module" src="/core/cscan.js"></script>
 </html>
