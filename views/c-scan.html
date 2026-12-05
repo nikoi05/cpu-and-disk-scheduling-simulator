@@ -44,8 +44,8 @@
                     <div class="Label">
                         <label for="cscan-initialDirection">Initial Direction<span class="required">*</span></label>
                         <select id="cscan-initialDirection" required>
-                            <option value="right">Up /higher cylinders</option>
-                            <option value="left">Down /lower cylinders</option>
+                            <option value="right">Right/higher cylinders</option>
+                            <option value="left">Left/lower cylinders</option>
                         </select>
                     </div>
                 </div>
@@ -63,7 +63,7 @@
                 </div>
             </div>
             </div>
-            <section id="cscan-active-state" class="Simulation-Results simulation-state">
+            <section id="cscan-active-state" class="Simulation-Results">
                 <div id="cscan-results-title" class="Panel-title">Simulation Results</div>
                 <div class="results-content">
                     <div class="results-item">
@@ -80,7 +80,7 @@
                     </div>
                     <div class="results-item results-item-wide">
                         <span class="results-label">Seek Sequence:</span>
-                        <span id="cscan-seek-sequence" class="results-value"></span>
+                        <span id="cscan-seek-sequence" class="results-value">-</span>
                     </div>
                     <div class="result-visual">
                         <div class="result-visual-title">Seek Sequence Visualization</div>
@@ -108,9 +108,6 @@
                     </div>
                 </div>
 
-            </section>
-            <section id="cscan-empty-state" class="simulation-state empty-state active">
-                <p>No simulation results yet. Please enter the required inputs and click "Simulate" to see the results.</p>
             </section>
         </main>
     </div>

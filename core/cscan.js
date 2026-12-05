@@ -5,24 +5,13 @@ import { CSCANSample } from '../algorithm_modules/sampleData.js';
 
 // STATES of the Result Contents
 document.addEventListener('DOMContentLoaded', () => {
-    const activeState = document.getElementById('cscan-active-state');
-    const emptyState = document.getElementById('cscan-empty-state');
     const simulateButton = document.getElementById('cscan-simulate-btn');
     const resetButton = document.getElementById('cscan-reset-btn');
     const sampleButton = document.getElementById('cscan-sample-btn');
 
-    const showState = (stateToShow) => {
-        if (!activeState || !emptyState) return;
-
-        activeState.classList.toggle('active', stateToShow === activeState);
-        emptyState.classList.toggle('active', stateToShow === emptyState);
-    };
-
     simulateButton?.addEventListener('click', simulate);
     resetButton?.addEventListener('click', resetFields);
     sampleButton?.addEventListener('click', SampleData);
-
-    window.showCscanState = showState;
 });
 //main function to simulate the CSCAN disk scheduling algorithm
 function simulate() {
@@ -42,8 +31,6 @@ function simulate() {
    const headMovement = results.headMovement;
 
     renderResultsCard( inputs.diskSize, inputs.initialHead,thm, avd, seekseq, headMovement, inputs.requestQueue.length);
-
-    window.showCscanState?.(document.getElementById('cscan-active-state'));
 
 }
 
@@ -206,7 +193,6 @@ function SampleData() {
     directionField.value = CSCANSample.Direction;
     requestQueueField.value = CSCANSample.Requests.join(', ');
 
-    window.showCscanState?.(document.getElementById('cscan-empty-state'));
 }
 //reset the input fields to default values
 function resetFields() {
@@ -214,7 +200,6 @@ function resetFields() {
     document.getElementById('cscan-initialHead').value = '67';
     document.getElementById('cscan-initialDirection').value = 'right';
     document.getElementById('cscan-request-queue').value = '98,183,37,122,14,124,65,67';
-    window.showCscanState?.(document.getElementById('cscan-empty-state'));
 }
 
 //validates the input fields and returns the validated values or if invalid, it returns false and shows an alert message
