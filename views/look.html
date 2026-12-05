@@ -1,100 +1,473 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LOOK - OS Scheduling Simulator</title>
-    <link rel="stylesheet" href="/assets/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-</head>
-<body>
-    <div class="App-Container" style="padding:30px 0 60px;">
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="App-Container" style="padding: 30px 0 60px">
+      <!-- Header -->
+      <div
+        style="
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 20px;
+          flex-wrap: wrap;
+        "
+      >
+        <div style="max-width: 780px">
+          <h1
+            style="margin: 0 0 16px; font-size: 52px; letter-spacing: -0.05em"
+          >
+            LOOK
+          </h1>
+          <p
+            style="margin: 0; color: #667085; font-size: 15px; line-height: 1.8"
+          >
+            <b style="color: #344054">LOOK</b> is a disk scheduling algorithm
+            where the disk head moves in one direction, servicing requests along
+            the way. Once it reaches the last request in that direction, it
+            reverses and services the remaining requests, without travelling to
+            the end of the disk. Its purpose is to reduce unnecessary head
+            movement.
+          </p>
+        </div>
+        <button
+          onclick="route('0')"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 18px;
+            background: #fff;
+            border: 1px solid #e5eaf1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+          "
+        >
+          <i class="fa-solid fa-arrow-left" style="color: #e96242"></i> Return
+          to Home
+        </button>
+      </div>
 
-        <!-- Header -->
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;">
-            <div style="max-width:780px;">
-                <h1 style="margin:0 0 16px; font-size:52px; letter-spacing:-.05em;">LOOK</h1>
-                <p style="margin:0; color:#667085; font-size:15px; line-height:1.8;">
-                    <b style="color:#344054;">LOOK</b> is a disk scheduling algorithm where the disk head moves in one direction, servicing requests along the way. Once it reaches the last request in that direction, it reverses and services the remaining requests, without travelling to the end of the disk. Its purpose is to reduce unnecessary head movement.
-                </p>
-            </div>
-            <button onclick="route('0')" style="display:inline-flex; align-items:center; gap:9px; padding:12px 18px; background:#fff; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:13px; font-weight:700; cursor:pointer;">
-                <i class="fa-solid fa-arrow-left" style="color:#e96242;"></i> Return to Home
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          gap: 24px;
+          margin-top: 44px;
+          align-items: flex-start;
+        "
+      >
+        <!-- LEFT: Simulation Input -->
+        <div
+          style="
+            flex: 0 0 410px;
+            max-width: 100%;
+            background: #fff;
+            border: 1px solid #e5eaf1;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 18px 40px rgba(27, 42, 72, 0.07);
+          "
+        >
+          <h2 style="margin: 0 0 22px; font-size: 16px">Simulation Input</h2>
+
+          <label
+            style="
+              display: block;
+              font-size: 11px;
+              font-weight: 700;
+              color: #475467;
+              letter-spacing: 0.03em;
+            "
+            >DISK SIZE (N) <span style="color: #ff7958">*</span></label
+          >
+          <input
+            id="diskSize"
+            type="number"
+            min="1"
+            placeholder="200"
+            style="
+              width: 100%;
+              padding: 14px;
+              margin: 10px 0 22px;
+              background: #f9fafb;
+              border: 1px solid #e5eaf1;
+              border-radius: 10px;
+              font-family: inherit;
+              font-size: 14px;
+            "
+          />
+
+          <label
+            style="
+              display: block;
+              font-size: 11px;
+              font-weight: 700;
+              color: #475467;
+              letter-spacing: 0.03em;
+            "
+            >INITIAL HEAD <span style="color: #ff7958">*</span></label
+          >
+          <input
+            id="head"
+            type="number"
+            min="0"
+            placeholder="53"
+            style="
+              width: 100%;
+              padding: 14px;
+              margin: 10px 0 22px;
+              background: #f9fafb;
+              border: 1px solid #e5eaf1;
+              border-radius: 10px;
+              font-family: inherit;
+              font-size: 14px;
+            "
+          />
+
+          <label
+            style="
+              display: block;
+              font-size: 11px;
+              font-weight: 700;
+              color: #475467;
+              letter-spacing: 0.03em;
+            "
+            >INITIAL DIRECTION <span style="color: #ff7958">*</span></label
+          >
+          <select
+            id="direction"
+            style="
+              width: 100%;
+              padding: 14px;
+              margin: 10px 0 22px;
+              background: #f9fafb;
+              border: 1px solid #e5eaf1;
+              border-radius: 10px;
+              font-family: inherit;
+              font-size: 14px;
+            "
+          >
+            <option value="right">Right</option>
+            <option value="left">Left</option>
+          </select>
+
+          <label
+            style="
+              display: block;
+              font-size: 11px;
+              font-weight: 700;
+              color: #475467;
+              letter-spacing: 0.03em;
+            "
+            >SEEK RATE (OPTIONAL, FOR SEEK TIME)</label
+          >
+          <input
+            id="seekRate"
+            type="number"
+            min="0"
+            step="any"
+            placeholder="4"
+            style="
+              width: 100%;
+              padding: 14px;
+              margin: 10px 0 22px;
+              background: #f9fafb;
+              border: 1px solid #e5eaf1;
+              border-radius: 10px;
+              font-family: inherit;
+              font-size: 14px;
+            "
+          />
+
+          <label
+            style="
+              display: block;
+              font-size: 11px;
+              font-weight: 700;
+              color: #475467;
+              letter-spacing: 0.03em;
+            "
+            >REQUEST QUEUE <span style="color: #ff7958">*</span></label
+          >
+          <textarea
+            id="requests"
+            rows="3"
+            placeholder="98, 183, 37, 122, 14, 124, 65, 67"
+            style="
+              width: 100%;
+              padding: 14px;
+              margin: 10px 0 6px;
+              background: #f9fafb;
+              border: 1px solid #e5eaf1;
+              border-radius: 10px;
+              font-family: inherit;
+              font-size: 14px;
+              resize: vertical;
+            "
+          ></textarea>
+          <p
+            style="
+              margin: 0 0 22px;
+              font-size: 12px;
+              color: #667085;
+              line-height: 1.6;
+            "
+          >
+            Requests may be comma- or space-separated (max 30). Duplicate
+            cylinders are preserved.
+          </p>
+
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 14px;
+              flex-wrap: wrap;
+            "
+          >
+            <button
+              id="btnRun"
+              style="
+                padding: 14px 28px;
+                background: #ff7958;
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 800;
+                cursor: pointer;
+              "
+            >
+              Simulate
             </button>
+            <button
+              id="btnReset"
+              style="
+                padding: 14px 18px;
+                background: transparent;
+                border: none;
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 800;
+                color: #344054;
+                cursor: pointer;
+              "
+            >
+              Reset
+            </button>
+            <button
+              id="btnSample"
+              style="
+                padding: 14px 18px;
+                background: transparent;
+                border: none;
+                font-family: inherit;
+                font-size: 13px;
+                font-weight: 800;
+                color: #344054;
+                cursor: pointer;
+              "
+            >
+              Sample Data
+            </button>
+          </div>
+          <p
+            id="message"
+            style="
+              margin: 16px 0 0;
+              font-size: 13px;
+              line-height: 1.6;
+              color: #dc2626;
+            "
+          ></p>
         </div>
 
-        <div style="display:flex; flex-wrap:wrap; gap:24px; margin-top:44px; align-items:flex-start;">
+        <!-- RIGHT: Simulation Results -->
+        <div
+          style="
+            flex: 1 1 560px;
+            min-width: 0;
+            background: #fff;
+            border: 1px solid #e5eaf1;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 18px 40px rgba(27, 42, 72, 0.07);
+          "
+        >
+          <h2 style="margin: 0 0 22px; font-size: 16px">Simulation Results</h2>
 
-            <!-- LEFT: Simulation Input -->
-            <div style="flex:0 0 410px; max-width:100%; background:#fff; border:1px solid #e5eaf1; border-radius:20px; padding:30px; box-shadow:0 18px 40px rgba(27,42,72,.07);">
-                <h2 style="margin:0 0 22px; font-size:16px;">Simulation Input</h2>
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">DISK SIZE (N) <span style="color:#ff7958;">*</span></label>
-                <input id="diskSize" type="number" min="1" placeholder="200" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">INITIAL HEAD <span style="color:#ff7958;">*</span></label>
-                <input id="head" type="number" min="0" placeholder="53" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">INITIAL DIRECTION <span style="color:#ff7958;">*</span></label>
-                <select id="direction" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-                    <option value="right">Right</option>
-                    <option value="left">Left</option>
-                </select>
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">SEEK RATE (OPTIONAL, FOR SEEK TIME)</label>
-                <input id="seekRate" type="number" min="0" step="any" placeholder="4" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">REQUEST QUEUE <span style="color:#ff7958;">*</span></label>
-                <textarea id="requests" rows="3" placeholder="98, 183, 37, 122, 14, 124, 65, 67" style="width:100%; padding:14px; margin:10px 0 6px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
-                <p style="margin:0 0 22px; font-size:12px; color:#667085; line-height:1.6;">Requests may be comma- or space-separated (max 10). Duplicate cylinders are preserved.</p>
-
-                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                    <button id="btnRun" style="padding:14px 28px; background:#ff7958; color:#fff; border:none; border-radius:10px; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">Simulate</button>
-                    <button id="btnReset" style="padding:14px 18px; background:transparent; border:none; font-family:inherit; font-size:13px; font-weight:800; color:#344054; cursor:pointer;">Reset</button>
-                    <button id="btnSample" style="padding:14px 18px; background:transparent; border:none; font-family:inherit; font-size:13px; font-weight:800; color:#344054; cursor:pointer;">Sample Data</button>
-                </div>
-                <p id="message" style="margin:16px 0 0; font-size:13px; line-height:1.6; color:#dc2626;"></p>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+              gap: 14px;
+            "
+          >
+            <div
+              style="
+                border: 1px solid #e5eaf1;
+                border-radius: 12px;
+                padding: 16px 18px;
+                background: #fff;
+              "
+            >
+              <div style="font-size: 12px; font-weight: 700; color: #475467">
+                Total Head Movement:
+              </div>
+              <div
+                id="outTotal"
+                style="font-size: 24px; font-weight: 800; margin-top: 12px"
+              >
+                0
+              </div>
             </div>
-
-            <!-- RIGHT: Simulation Results -->
-            <div style="flex:1 1 560px; min-width:0; background:#fff; border:1px solid #e5eaf1; border-radius:20px; padding:30px; box-shadow:0 18px 40px rgba(27,42,72,.07);">
-                <h2 style="margin:0 0 22px; font-size:16px;">Simulation Results</h2>
-
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px;">
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Total Head Movement:</div>
-                        <div id="outTotal" style="font-size:24px; font-weight:800; margin-top:12px;">0</div>
-                    </div>
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Average Seek Distance:</div>
-                        <div id="outAvg" style="font-size:24px; font-weight:800; margin-top:12px;">0</div>
-                    </div>
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Request Served:</div>
-                        <div id="outServed" style="font-size:24px; font-weight:800; margin-top:12px;">0</div>
-                    </div>
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Total Seek Time:</div>
-                        <div id="outTime" style="font-size:24px; font-weight:800; margin-top:12px;">-</div>
-                    </div>
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Reversal Point:</div>
-                        <div id="outRev" style="font-size:24px; font-weight:800; margin-top:12px;">-</div>
-                    </div>
-                </div>
-
-                <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; margin-top:14px; background:#fff;">
-                    <div style="font-size:12px; font-weight:700; color:#475467;">Seek Sequence:</div>
-                    <div id="outSeq" style="font-size:15px; font-weight:700; margin-top:12px; line-height:1.7; word-break:break-word;">-</div>
-                </div>
-
-                <h2 style="margin:30px 0 14px; font-size:16px;">Seek Sequence Visualization</h2>
-                <div id="chart" style="min-height:320px; background:#fafbfd; border:1px solid #e5eaf1; border-radius:16px; padding:16px; overflow-x:auto;"></div>
+            <div
+              style="
+                border: 1px solid #e5eaf1;
+                border-radius: 12px;
+                padding: 16px 18px;
+                background: #fff;
+              "
+            >
+              <div style="font-size: 12px; font-weight: 700; color: #475467">
+                Average Seek Distance:
+              </div>
+              <div
+                id="outAvg"
+                style="font-size: 24px; font-weight: 800; margin-top: 12px"
+              >
+                0
+              </div>
             </div>
+            <div
+              style="
+                border: 1px solid #e5eaf1;
+                border-radius: 12px;
+                padding: 16px 18px;
+                background: #fff;
+              "
+            >
+              <div style="font-size: 12px; font-weight: 700; color: #475467">
+                Request Served:
+              </div>
+              <div
+                id="outServed"
+                style="font-size: 24px; font-weight: 800; margin-top: 12px"
+              >
+                0
+              </div>
+            </div>
+            <div
+              style="
+                border: 1px solid #e5eaf1;
+                border-radius: 12px;
+                padding: 16px 18px;
+                background: #fff;
+              "
+            >
+              <div style="font-size: 12px; font-weight: 700; color: #475467">
+                Total Seek Time:
+              </div>
+              <div
+                id="outTime"
+                style="font-size: 24px; font-weight: 800; margin-top: 12px"
+              >
+                -
+              </div>
+            </div>
+            <div
+              style="
+                border: 1px solid #e5eaf1;
+                border-radius: 12px;
+                padding: 16px 18px;
+                background: #fff;
+              "
+            >
+              <div style="font-size: 12px; font-weight: 700; color: #475467">
+                Reversal Point:
+              </div>
+              <div
+                id="outRev"
+                style="font-size: 24px; font-weight: 800; margin-top: 12px"
+              >
+                -
+              </div>
+            </div>
+          </div>
+
+          <div
+            style="
+              border: 1px solid #e5eaf1;
+              border-radius: 12px;
+              padding: 16px 18px;
+              margin-top: 14px;
+              background: #fff;
+            "
+          >
+            <div style="font-size: 12px; font-weight: 700; color: #475467">
+              Seek Sequence:
+            </div>
+            <div
+              id="outSeq"
+              style="
+                font-size: 15px;
+                font-weight: 700;
+                margin-top: 12px;
+                line-height: 1.7;
+                word-break: break-word;
+              "
+            >
+              -
+            </div>
+          </div>
+
+          <h2 style="margin: 30px 0 14px; font-size: 16px">
+            Head Movement per Step
+          </h2>
+          <div
+            id="stepTable"
+            style="
+              border: 1px solid #e5eaf1;
+              border-radius: 12px;
+              padding: 8px 12px;
+              background: #fff;
+              overflow-x: auto;
+            "
+          ></div>
+
+          <h2 style="margin: 30px 0 14px; font-size: 16px">
+            Seek Sequence Visualization
+          </h2>
+          <div
+            id="chart"
+            style="
+              min-height: 320px;
+              background: #fafbfd;
+              border: 1px solid #e5eaf1;
+              border-radius: 16px;
+              padding: 16px;
+              overflow-x: auto;
+            "
+          ></div>
         </div>
+      </div>
     </div>
-</body>
-<script src="/core/main.js"></script>
-<script src="/core/route.js"></script>
-<script src="/algorithm_modules/look.js"></script>
+  </body>
+  <script src="/core/main.js"></script>
+  <script src="/core/route.js"></script>
+  <script src="/algorithm_modules/look.js"></script>
 </html>
