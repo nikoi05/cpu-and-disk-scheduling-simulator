@@ -11,13 +11,16 @@
 <body>
     <div class="App-Container">
         <nav class="top-bar-navigation" aria-label="Main navigation">
-            <a class="top-bar-navigation-item" href="../index.html">Menu</a>
-            <a class="top-bar-navigation-item" href="about.html" aria-current="page">About Us</a>
+            <a class="top-bar-navigation-item" onclick="route('0')">Menu</a>
+            <a class="top-bar-navigation-item" onclick="route('1')" aria-current="page">About Us</a>
         </nav>
 
         <main class="Main-Content about-content">
             <header class="about-intro">
-                <p class="section-eyebrow">ICS26012 · OPERATING SYSTEMS</p>
+                <div class="about-intro-top-row">
+                    <p class="section-eyebrow">ICS26012 · OPERATING SYSTEMS</p>
+                    <a class="return-to-home" onclick="route('0')"><i class="fa-solid fa-arrow-left"></i>Return to Main Menu</a>
+                </div>
                 <div class="team-meta" aria-label="Class and Section">
                     <div><span>Section</span><strong>3ITD</strong></div>
                 </div>
@@ -56,18 +59,9 @@
 
             <footer class="about-footer">
                 <p>CPU &amp; Disk Scheduling Simulator</p>
-                <button class="back-menu-button" type="button" onclick="returnToMenu()"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i>Back to Main Menu</button>
             </footer>
         </main>
     </div>
-    <script>
-        function returnToMenu() {
-            if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
-                window.history.back();
-            } else {
-                window.location.replace('../index.html');
-            }
-        }
-    </script>
+    <script src="/core/route.js"></script>
 </body>
 </html>
