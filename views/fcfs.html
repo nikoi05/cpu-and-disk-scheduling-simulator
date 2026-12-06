@@ -3,218 +3,575 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FCFS CPU Scheduling · OS Scheduling Simulator</title>
+    <title>FCFS CPU Scheduling — OS Simulator</title>
     <link rel="stylesheet" href="../assets/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <style>
-        .sim-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 28px; }
-        .sim-header h1 { margin: 0; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -.04em; }
-        .sim-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 14px; max-width: 680px; line-height: 1.5; }
-        .sim-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px; box-shadow: var(--shadow); margin-bottom: 24px; }
-        .panel-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
-        .panel-top h2 { margin: 0; font-size: 16px; font-weight: 800; }
-        .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 700 13px 'Manrope', sans-serif; cursor: pointer; transition: .15s ease; }
-        .btn:hover { background: var(--paper); }
-        .btn-primary { background: var(--orange); border-color: var(--orange); color: #fff; }
-        .btn-primary:hover { background: var(--orange-dark); }
-        .btn-danger { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
-        .btn-danger:hover { background: #fee2e2; }
-        .table-wrap { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-        th { padding: 12px 14px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid var(--line); background: var(--paper); }
-        td { padding: 10px 14px; border-bottom: 1px solid var(--line); }
-        input[type="number"] { width: 100%; min-width: 90px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: 600 13px 'Manrope', sans-serif; color: var(--ink); }
-        input[type="number"]:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255, 121, 88, .18); }
-        .remove-row { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 14px; padding: 6px; border-radius: 6px; }
-        .remove-row:hover { color: #dc2626; background: #fef2f2; }
-        .error-box { display: none; background: #fef2f2; border: 1px solid #fecaca; color: #b91c1c; padding: 14px 16px; border-radius: 12px; font-size: 13px; margin-bottom: 20px; }
-        .error-box ul { margin: 6px 0 0; padding-left: 18px; }
-        .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
-        .metric-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
-        .metric-card span { display: block; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
-        .metric-card strong { display: block; margin-top: 6px; font-size: 22px; font-weight: 800; color: var(--ink); }
-        .gantt-scroll { overflow-x: auto; padding-bottom: 12px; }
-        .gantt-track { display: flex; min-width: max-content; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
-        .gantt-block { display: flex; flex-direction: column; justify-content: space-between; min-width: 64px; padding: 12px 10px; color: #fff; font-weight: 800; font-size: 13px; border-right: 1px solid rgba(255,255,255,.3); }
-        .gantt-block.idle { background: #e2e8f0; color: #475569; font-weight: 700; }
-        .gantt-times { display: flex; justify-content: space-between; font-size: 11px; font-weight: 600; opacity: .9; margin-top: 10px; }
-        .badge-count { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--paper); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
-        #resultsSection { display: none; }
+        body {
+            background: #f5f6fa;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+
+        .page-wrapper {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 36px 28px 64px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            color: #1e2433;
+            margin: 0 0 10px 0;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header p {
+            max-width: 680px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .return-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            white-space: nowrap;
+            transition: all 0.15s ease;
+        }
+
+        .return-btn:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .return-btn span {
+            color: #ff6b4a;
+            font-weight: 700;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 370px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 980px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid #eef2f6;
+        }
+
+        .panel-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e2433;
+            margin: 0 0 18px 0;
+        }
+
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-label .req {
+            color: #ff6b4a;
+        }
+
+        .process-col-headers {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 24px;
+            gap: 8px;
+            margin-bottom: 6px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+        }
+
+        .process-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .process-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 24px;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .process-row input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 9px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+            font-size: 0.9rem;
+            color: #1e293b;
+            outline: none;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+
+        .process-row input:focus {
+            border-color: #ff6b4a;
+            background: #ffffff;
+        }
+
+        .remove-row-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .remove-row-btn:hover {
+            color: #ef4444;
+        }
+
+        .add-process-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            padding: 4px 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e2433;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .add-process-link span {
+            color: #ff6b4a;
+            font-size: 1rem;
+        }
+
+        .add-process-link:hover {
+            color: #ff6b4a;
+        }
+
+        .input-helper-note {
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: #94a3b8;
+            margin: 0 0 20px 0;
+        }
+
+        .action-bar {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .btn-simulate {
+            background: #ff6b4a;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 26px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 107, 74, 0.25);
+            transition: background 0.15s ease;
+        }
+
+        .btn-simulate:hover {
+            background: #f25a38;
+        }
+
+        .btn-text-action {
+            background: none;
+            border: none;
+            color: #1e2433;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 8px 4px;
+        }
+
+        .btn-text-action:hover {
+            color: #ff6b4a;
+        }
+
+        .error-box {
+            display: none;
+            margin-top: 14px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .metrics-row-top {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .metrics-row-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 14px;
+            max-width: 66.66%;
+        }
+
+        @media (max-width: 720px) {
+            .metrics-row-top,
+            .metrics-row-bottom {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+            }
+        }
+
+        .stat-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 18px;
+            background: #ffffff;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #1e2433;
+        }
+
+        .execution-order-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            background: #ffffff;
+        }
+
+        .execution-order-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1e2433;
+        }
+
+        .sub-section-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #1e2433;
+            margin: 0 0 12px 0;
+        }
+
+        .table-wrapper {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-bottom: 22px;
+            min-height: 24px;
+        }
+
+        table.metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        table.metrics-table th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            padding: 11px 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        table.metrics-table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            color: #1e293b;
+        }
+
+        table.metrics-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .gantt-box {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px;
+            min-height: 92px;
+            background: #ffffff;
+        }
+
+        .gantt-track {
+            display: flex;
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            min-height: 54px;
+        }
+
+        .gantt-block {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 7px 9px;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            min-width: 38px;
+            box-sizing: border-box;
+            border-right: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .gantt-block.idle {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .gantt-times {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.68rem;
+            font-weight: 600;
+            opacity: 0.9;
+            margin-top: 6px;
+        }
     </style>
 </head>
 <body>
-    <div class="App-Container">
-        <nav class="top-bar-navigation" aria-label="Main navigation">
-            <a class="top-bar-navigation-item" href="../index.html">Menu</a>
-            <a class="top-bar-navigation-item" href="about.html">About Us</a>
-        </nav>
-
-        <main class="Main-Content">
-            <div class="sim-header">
-                <div>
-                    <p class="section-eyebrow">CPU SCHEDULING · NON-PREEMPTIVE</p>
-                    <h1>First-Come, First-Served (FCFS)</h1>
-                    <p class="sim-subtitle">Executes processes strictly in order of arrival time (tie-breaker: lower PID). Time starts at 0 with 0 context-switch overhead.</p>
-                </div>
-                <a class="btn" href="../index.html"><i class="fa-solid fa-arrow-left"></i> Back to Menu</a>
+    <div class="page-wrapper">
+        <header class="page-header">
+            <div>
+                <h1>First-Come, First-Served (FCFS)</h1>
+                <p>
+                    <strong>FCFS (Non-Preemptive)</strong> is a CPU scheduling algorithm that executes processes strictly in the order of their arrival in the ready queue. Once a process starts executing, it runs to completion without interruption. Arrival ties are broken by the lower Process ID (PID).
+                </p>
             </div>
+            <a href="../index.html" class="return-btn"><span>&larr;</span> Return to Home</a>
+        </header>
 
-            <div id="errorBox" class="error-box" role="alert"></div>
+        <main class="main-grid">
+            <section class="panel-card">
+                <h2 class="panel-title">Simulation Input</h2>
 
-            <section class="sim-panel">
-                <div class="panel-top">
-                    <div style="display:flex;align-items:center;gap:10px;">
-                        <h2>Process Queue Input</h2>
-                        <span id="rowCountBadge" class="badge-count">0 processes</span>
-                    </div>
-                    <div class="btn-group">
-                        <button type="button" class="btn" id="addRowBtn"><i class="fa-solid fa-plus"></i> Add Process</button>
-                        <button type="button" class="btn" id="sampleBtn"><i class="fa-solid fa-flask"></i> Load Sample Data (10)</button>
-                        <button type="button" class="btn btn-danger" id="resetBtn"><i class="fa-solid fa-rotate-left"></i> Reset / Clear</button>
-                        <button type="button" class="btn btn-primary" id="runBtn"><i class="fa-solid fa-play"></i> Run Simulation</button>
-                    </div>
+                <div class="section-label">PROCESSES <span class="req">*</span></div>
+                <div class="process-col-headers">
+                    <span>PID</span>
+                    <span>ARRIVAL</span>
+                    <span>BURST</span>
+                    <span></span>
                 </div>
 
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Process ID (PID)</th>
-                                <th>Arrival Time</th>
-                                <th>Burst Time</th>
-                                <th style="width:60px;">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody id="processTbody"></tbody>
-                    </table>
+                <div id="process-rows" class="process-rows"></div>
+
+                <button type="button" id="add-btn" class="add-process-link">
+                    <span>+</span> Add Process
+                </button>
+
+                <p class="input-helper-note">
+                    Up to 200 processes. Ties go to the lower PID. Times are whole numbers starting at 0 (Burst &ge; 1).
+                </p>
+
+                <div class="action-bar">
+                    <button type="button" id="simulate-btn" class="btn-simulate">Simulate</button>
+                    <button type="button" id="reset-btn" class="btn-text-action">Reset</button>
+                    <button type="button" id="sample-btn" class="btn-text-action">Sample Data</button>
                 </div>
+
+                <div id="error-box" class="error-box"></div>
             </section>
 
-            <div id="resultsSection">
-                <div class="metrics-grid" id="metricsGrid"></div>
+            <section class="panel-card">
+                <h2 class="panel-title">Simulation Results</h2>
 
-                <section class="sim-panel">
-                    <div class="panel-top">
-                        <h2>Gantt Chart Timeline</h2>
-                        <span class="badge-count" id="totalTimeBadge">Total Time: 0</span>
+                <div class="metrics-row-top">
+                    <div class="stat-box">
+                        <div class="stat-label">Average Waiting Time:</div>
+                        <div class="stat-value" id="avg-waiting">0</div>
                     </div>
-                    <div class="gantt-scroll">
-                        <div class="gantt-track" id="ganttTrack"></div>
+                    <div class="stat-box">
+                        <div class="stat-label">Average Turnaround Time:</div>
+                        <div class="stat-value" id="avg-turnaround">0</div>
                     </div>
-                </section>
+                    <div class="stat-box">
+                        <div class="stat-label">Average Response Time:</div>
+                        <div class="stat-value" id="avg-response">0</div>
+                    </div>
+                </div>
 
-                <section class="sim-panel">
-                    <div class="panel-top">
-                        <h2>Process Execution Results</h2>
+                <div class="metrics-row-bottom">
+                    <div class="stat-box">
+                        <div class="stat-label">CPU Utilization:</div>
+                        <div class="stat-value" id="cpu-util">-</div>
                     </div>
-                    <div class="table-wrap">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>PID</th>
-                                    <th>Arrival Time</th>
-                                    <th>Burst Time</th>
-                                    <th>Start Time</th>
-                                    <th>Completion Time</th>
-                                    <th>Turnaround Time</th>
-                                    <th>Waiting Time</th>
-                                    <th>Response Time</th>
-                                </tr>
-                            </thead>
-                            <tbody id="resultsTbody"></tbody>
-                        </table>
+                    <div class="stat-box">
+                        <div class="stat-label">Throughput:</div>
+                        <div class="stat-value" id="throughput">-</div>
                     </div>
-                </section>
-            </div>
+                </div>
+
+                <div class="execution-order-box">
+                    <div class="stat-label">Execution Order:</div>
+                    <div class="execution-order-text" id="execution-order">-</div>
+                </div>
+
+                <h3 class="sub-section-title">Process Metrics</h3>
+                <div class="table-wrapper" id="metrics-table-container"></div>
+
+                <h3 class="sub-section-title">Gantt Chart</h3>
+                <div class="gantt-box" id="gantt-container"></div>
+            </section>
         </main>
     </div>
 
     <script src="../algorithm_modules/fcfs.js"></script>
     <script>
-        (function () {
-            const tbody = document.getElementById("processTbody");
-            const rowCountBadge = document.getElementById("rowCountBadge");
-            const errorBox = document.getElementById("errorBox");
-            const resultsSection = document.getElementById("resultsSection");
-            const metricsGrid = document.getElementById("metricsGrid");
-            const ganttTrack = document.getElementById("ganttTrack");
-            const resultsTbody = document.getElementById("resultsTbody");
-            const totalTimeBadge = document.getElementById("totalTimeBadge");
+        const rowsContainer = document.getElementById("process-rows");
+        const errorBox = document.getElementById("error-box");
 
-            const PALETTE = ["#ff7958", "#507ff0", "#172033", "#8b78d6", "#0d9488", "#d97706", "#e11d48", "#2563eb", "#7c3aed", "#059669"];
+        const blockColors = [
+            "#3b82f6", "#1e293b", "#8b5cf6", "#0d9488",
+            "#ea580c", "#e11d48", "#2563eb", "#7c3aed",
+            "#059669", "#f97316"
+        ];
 
-            function updateBadge() {
-                const count = tbody.querySelectorAll("tr").length;
-                rowCountBadge.textContent = `${count} process${count === 1 ? "" : "es"}`;
-            }
+        function createRow(pid = "", arrival = "0", burst = "4") {
+            const row = document.createElement("div");
+            row.className = "process-row";
+            row.innerHTML = `
+                <input type="text" class="inp-pid" value="${pid}" placeholder="1">
+                <input type="text" class="inp-arrival" value="${arrival}" placeholder="0">
+                <input type="text" class="inp-burst" value="${burst}" placeholder="4">
+                <button type="button" class="remove-row-btn" title="Remove">&times;</button>
+            `;
+            row.querySelector(".remove-row-btn").addEventListener("click", function () {
+                if (rowsContainer.children.length > 1) {
+                    row.remove();
+                }
+            });
+            rowsContainer.appendChild(row);
+        }
 
-            function addRow(pid = "", arrival = "", burst = "") {
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td><input type="number" step="1" min="0" class="inp-pid" placeholder="e.g. 1" value="${pid}"></td>
-                    <td><input type="number" step="1" min="0" class="inp-arrival" placeholder="e.g. 0" value="${arrival}"></td>
-                    <td><input type="number" step="1" min="1" class="inp-burst" placeholder="e.g. 4" value="${burst}"></td>
-                    <td><button type="button" class="remove-row" title="Remove row"><i class="fa-solid fa-trash"></i></button></td>
-                `;
-                tr.querySelector(".remove-row").addEventListener("click", () => {
-                    tr.remove();
-                    updateBadge();
-                });
-                tbody.appendChild(tr);
-                updateBadge();
-            }
+        function setDefaultRows() {
+            rowsContainer.innerHTML = "";
+            createRow(1, 0, 4);
+            createRow(2, 0, 4);
+            createRow(3, 0, 4);
+        }
 
-            function getRawProcesses() {
-                return Array.from(tbody.querySelectorAll("tr")).map((tr) => ({
-                    pid: tr.querySelector(".inp-pid").value,
-                    arrival: tr.querySelector(".inp-arrival").value,
-                    burst: tr.querySelector(".inp-burst").value
-                }));
-            }
+        function clearResults() {
+            errorBox.style.display = "none";
+            errorBox.innerHTML = "";
+            document.getElementById("avg-waiting").textContent = "0";
+            document.getElementById("avg-turnaround").textContent = "0";
+            document.getElementById("avg-response").textContent = "0";
+            document.getElementById("cpu-util").textContent = "-";
+            document.getElementById("throughput").textContent = "-";
+            document.getElementById("execution-order").textContent = "-";
+            document.getElementById("metrics-table-container").innerHTML = "";
+            document.getElementById("gantt-container").innerHTML = "";
+        }
 
-            function showErrors(errors) {
+        function runSimulation() {
+            errorBox.style.display = "none";
+            const rows = Array.from(rowsContainer.querySelectorAll(".process-row"));
+            const rawList = rows.map(function (r) {
+                return {
+                    pid: r.querySelector(".inp-pid").value,
+                    arrival: r.querySelector(".inp-arrival").value,
+                    burst: r.querySelector(".inp-burst").value
+                };
+            });
+
+            const output = FCFS.schedule(rawList);
+            if (!output.ok) {
+                errorBox.innerHTML = output.errors.join("<br>");
                 errorBox.style.display = "block";
-                errorBox.innerHTML = `<strong>Please fix the following input issue(s):</strong><ul>${errors.map(e => `<li>${e}</li>`).join("")}</ul>`;
-                resultsSection.style.display = "none";
+                return;
             }
 
-            function clearErrors() {
-                errorBox.style.display = "none";
-                errorBox.innerHTML = "";
-            }
+     
+            document.getElementById("avg-waiting").textContent = output.averages.waiting.toFixed(2);
+            document.getElementById("avg-turnaround").textContent = output.averages.turnaround.toFixed(2);
+            document.getElementById("avg-response").textContent = output.averages.response.toFixed(2);
+            document.getElementById("cpu-util").textContent = output.utilization.toFixed(2) + "%";
+            document.getElementById("throughput").textContent = output.throughput.toFixed(4) + " / unit";
 
-            function renderResults(out) {
-                clearErrors();
-                resultsSection.style.display = "block";
-                totalTimeBadge.textContent = `Total Time: ${out.totalTime} units`;
+            const orderText = output.results.map(function (p) { return "P" + p.pid; }).join(" \u2192 ");
+            document.getElementById("execution-order").textContent = orderText;
 
-                metricsGrid.innerHTML = `
-                    <div class="metric-card"><span>Avg Turnaround Time</span><strong>${out.averages.turnaround.toFixed(2)}</strong></div>
-                    <div class="metric-card"><span>Avg Waiting Time</span><strong>${out.averages.waiting.toFixed(2)}</strong></div>
-                    <div class="metric-card"><span>Avg Response Time</span><strong>${out.averages.response.toFixed(2)}</strong></div>
-                    <div class="metric-card"><span>CPU Utilization</span><strong>${out.utilization.toFixed(2)}%</strong></div>
-                    <div class="metric-card"><span>Throughput</span><strong>${out.throughput.toFixed(4)} / unit</strong></div>
-                `;
-
-                ganttTrack.innerHTML = "";
-                out.gantt.forEach((seg) => {
-                    const duration = seg.end - seg.start;
-                    const block = document.createElement("div");
-                    block.className = "gantt-block" + (seg.type === "idle" ? " idle" : "");
-                    block.style.flexGrow = duration;
-                    block.style.minWidth = Math.max(68, duration * 26) + "px";
-                    if (seg.type === "process") {
-                        block.style.background = PALETTE[seg.pid % PALETTE.length];
-                    }
-                    block.innerHTML = `
-                        <div>${seg.type === "idle" ? "IDLE" : "P" + seg.pid}</div>
-                        <div class="gantt-times"><span>${seg.start}</span><span>${seg.end}</span></div>
-                    `;
-                    ganttTrack.appendChild(block);
-                });
-
-                resultsTbody.innerHTML = out.results.map(r => `
+            let tableHtml = `
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>PID</th>
+                            <th>Arrival</th>
+                            <th>Burst</th>
+                            <th>Start</th>
+                            <th>Completion</th>
+                            <th>Turnaround</th>
+                            <th>Waiting</th>
+                            <th>Response</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            output.results.forEach(function (r) {
+                tableHtml += `
                     <tr>
                         <td><strong>P${r.pid}</strong></td>
                         <td>${r.arrival}</td>
@@ -225,37 +582,63 @@
                         <td>${r.waiting}</td>
                         <td>${r.response}</td>
                     </tr>
-                `).join("");
-            }
+                `;
+            });
+            tableHtml += "</tbody></table>";
+            document.getElementById("metrics-table-container").innerHTML = tableHtml;
 
-            document.getElementById("addRowBtn").addEventListener("click", () => {
-                const nextPid = tbody.querySelectorAll("tr").length + 1;
-                addRow(nextPid, "", "");
+            const track = document.createElement("div");
+            track.className = "gantt-track";
+
+            output.gantt.forEach(function (seg, idx) {
+                const duration = seg.end - seg.start;
+                const block = document.createElement("div");
+                block.className = "gantt-block" + (seg.type === "idle" ? " idle" : "");
+                block.style.flexGrow = duration;
+                block.style.flexBasis = "0";
+
+                if (seg.type !== "idle") {
+                    block.style.background = blockColors[(seg.pid - 1) % blockColors.length];
+                }
+
+                const label = seg.type === "idle" ? "IDLE" : "P" + seg.pid;
+                block.innerHTML = `
+                    <div>${label}</div>
+                    <div class="gantt-times">
+                        <span>${seg.start}</span>
+                        <span>${seg.end}</span>
+                    </div>
+                `;
+                track.appendChild(block);
             });
 
-            document.getElementById("sampleBtn").addEventListener("click", () => {
-                clearErrors();
-                tbody.innerHTML = "";
-                FCFS.sampleData().forEach(p => addRow(p.pid, p.arrival, p.burst));
-                renderResults(FCFS.schedule(getRawProcesses()));
-            });
+            const ganttContainer = document.getElementById("gantt-container");
+            ganttContainer.innerHTML = "";
+            ganttContainer.appendChild(track);
+        }
 
-            document.getElementById("resetBtn").addEventListener("click", () => {
-                clearErrors();
-                resultsSection.style.display = "none";
-                tbody.innerHTML = "";
-                for (let i = 1; i <= 3; i++) addRow(i, "", "");
-            });
+        document.getElementById("add-btn").addEventListener("click", function () {
+            const nextPid = rowsContainer.children.length + 1;
+            createRow(nextPid, 0, 4);
+        });
 
-            document.getElementById("runBtn").addEventListener("click", () => {
-                const out = FCFS.schedule(getRawProcesses());
-                if (!out.ok) showErrors(out.errors);
-                else renderResults(out);
-            });
+        document.getElementById("simulate-btn").addEventListener("click", runSimulation);
 
-            // Initialize with 3 blank rows ready for input
-            for (let i = 1; i <= 3; i++) addRow(i, "", "");
-        })();
+        document.getElementById("reset-btn").addEventListener("click", function () {
+            setDefaultRows();
+            clearResults();
+        });
+
+        document.getElementById("sample-btn").addEventListener("click", function () {
+            rowsContainer.innerHTML = "";
+            FCFS.sampleData().forEach(function (p) {
+                createRow(p.pid, p.arrival, p.burst);
+            });
+            runSimulation();
+        });
+
+        
+        setDefaultRows();
     </script>
 </body>
 </html>
