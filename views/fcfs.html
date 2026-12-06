@@ -423,7 +423,7 @@
                 </button>
 
                 <p class="input-helper-note">
-                    Up to 200 processes. Ties go to the lower PID. Times are whole numbers starting at 0 (Burst &ge; 1).
+                    Up to 30 processes. Ties go to the lower PID. Times are whole numbers starting at 0 (Burst &ge; 1).
                 </p>
 
                 <div class="action-bar">
@@ -597,8 +597,8 @@
                 block.style.flexGrow = duration;
                 block.style.flexBasis = "0";
 
-                if (seg.type !== "idle") {
-                    block.style.background = blockColors[(seg.pid - 1) % blockColors.length];
+               if (seg.type !== "idle") {
+                block.style.background = blockColors[seg.pid % blockColors.length];
                 }
 
                 const label = seg.type === "idle" ? "IDLE" : "P" + seg.pid;

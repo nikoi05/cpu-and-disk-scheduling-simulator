@@ -1,7 +1,7 @@
 
 const FCFS = {
-    MAX_VALUE: 1000000,
-    MAX_PROCESSES: 200,
+    MAX_VALUE: 250,
+    MAX_PROCESSES: 30,
 
     
     parseWhole: function (rawValue, label, minValue) {
