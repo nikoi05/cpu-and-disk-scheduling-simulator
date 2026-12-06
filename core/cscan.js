@@ -3,6 +3,22 @@ import { CSCAN } from '../algorithm_modules/cscan_algo.js';
 
 import { CSCANSample } from '../algorithm_modules/sampleData.js';
 
+function cscanEl(id) {
+    return document.getElementById(id);
+}
+
+function cscanShowError(text) {
+    const message = cscanEl('message');
+    if (message) message.textContent = text;
+}
+
+// Accept whole numbers only, matching the other scheduling pages.
+function cscanParseWhole(text) {
+    text = String(text).trim();
+    if (!/^\d+$/.test(text)) return NaN;
+    return parseInt(text, 10);
+}
+
 // STATES of the Result Contents
 document.addEventListener('DOMContentLoaded', () => {
     const simulateButton = document.getElementById('cscan-simulate-btn');
@@ -15,11 +31,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 //main function to simulate the CSCAN disk scheduling algorithm
 function simulate() {
+    cscanShowError('');
     const inputs = validateFields();
 
     if (!inputs) return;
-
-    console.log(inputs);
 
     //run the CSCAN algorithm with the validated inputs
     const results =CSCAN(inputs.diskSize, inputs.initialHead, inputs.direction, inputs.requestQueue);
@@ -68,10 +83,10 @@ function renderResultsCard(ds,ih,thm, avd, seekseq, headMovement, requestsServed
 
         tbody.appendChild(row);
     });
-    cscanDrawChart(ih,seekseq,ds)
+    cscanDrawChart(ih, headMovement, ds)
 }
 
-function cscanDrawChart(head, sequence, diskSize) {
+function cscanDrawChart(head, movements, diskSize) {
 
     let w = 900;
     let padL = 60;
@@ -79,11 +94,13 @@ function cscanDrawChart(head, sequence, diskSize) {
     let rowH = 44;
     let top = 50;
 
-    let pts = [head, ...sequence];
+    const pts = [head, ...movements.map(movement => movement.to)];
 
     let h = top + (pts.length * rowH) + 30;
 
     function x(track) {
+        if (diskSize <= 1) return w / 2;
+
         return padL + (track / (diskSize - 1)) *
             (w - padL - padR);
     }
@@ -99,6 +116,8 @@ function cscanDrawChart(head, sequence, diskSize) {
     let labels = [0, 50, 100, 150, diskSize - 1];
 
     labels.forEach(track => {
+        if (track < 0 || track >= diskSize) return;
+
         svg += `
             <line
                 x1="${x(track)}"
@@ -119,12 +138,11 @@ function cscanDrawChart(head, sequence, diskSize) {
         `;
     });
 
-    // Draw connecting lines
-    for (let i = 0; i < pts.length - 1; i++) {
-
-        let isWraparound =
-            pts[i] === diskSize - 1 &&
-            pts[i + 1] === 0;
+    // Draw every movement, including boundary travel and circular jumps
+    for (let i = 0; i < movements.length; i++) {
+        const movementType = movements[i].type.trim();
+        const isJump = movementType === "Circular Jump";
+        const isBoundary = movementType === "Boundary";
 
         svg += `
             <line
@@ -132,9 +150,9 @@ function cscanDrawChart(head, sequence, diskSize) {
                 y1="${y(i)}"
                 x2="${x(pts[i + 1])}"
                 y2="${y(i + 1)}"
-                stroke="${isWraparound ? '#16a34a' : '#ff7958'}"
+                stroke="${isJump ? '#16a34a' : isBoundary ? '#FF0000' : '#ff7958'}"
                 stroke-width="2.5"
-                ${isWraparound ? 'stroke-dasharray="6,4"' : ''}
+                ${isJump ? 'stroke-dasharray="6,4"' : ''}
             />
         `;
     }
@@ -142,7 +160,12 @@ function cscanDrawChart(head, sequence, diskSize) {
     // Draw points and labels
     for (let i = 0; i < pts.length; i++) {
 
-        let color = i === 0 ? '#172033' : '#ff7958';
+        const movementType = i === 0 ? "Start" : movements[i - 1].type.trim();
+        const color =
+            i === 0 ? '#172033' :
+            movementType === 'Circular Jump' ? '#16a34a' :
+            movementType === 'Boundary' ? '#FF0000' :
+            '#ff7958';
 
         svg += `
             <circle
@@ -192,6 +215,7 @@ function SampleData() {
     initialHeadField.value = String(CSCANSample.InitialHead);
     directionField.value = CSCANSample.Direction;
     requestQueueField.value = CSCANSample.Requests.join(', ');
+    cscanShowError('');
 
 }
 //reset the input fields to default values
@@ -208,10 +232,11 @@ function resetFields() {
     document.getElementById('cscan-seek-sequence').textContent = "-";
     document.getElementById('cscan-visualization-canvas').innerHTML=" ";
     document.querySelector('#cscan-result-table tbody').innerHTML=" ";
+    cscanShowError('');
 
 }
 
-//validates the input fields and returns the validated values or if invalid, it returns false and shows an alert message
+//validates the input fields and returns the validated values or false with an inline error message
 function validateFields() {
     //get the input fields
     const diskSizeField = document.getElementById('cscan-diskSize');
@@ -227,38 +252,39 @@ function validateFields() {
 
     //checks if any of the required fields are empty
     if (!diskSizeValue || !initialHeadValue || !direction || !rawQueue) {
-        alert('Please fill in all required fields.');
+        cscanShowError('Please fill in all required fields.');
         return false;
     }
 
-    const diskSize = Number(diskSizeValue);
-    const initialHead = Number(initialHeadValue);
+    const diskSize = cscanParseWhole(diskSizeValue);
+    const initialHead = cscanParseWhole(initialHeadValue);
     //check if diskSize and initialHead are valid integers
 
     //Disk size
-    if (!Number.isInteger(diskSize) || diskSize < 1) {
-        alert('Disk size must be a whole number greater than 0.');
+    if (isNaN(diskSize) || diskSize < 1) {
+        cscanShowError('Disk size must be a whole number of at least 1.');
         diskSizeField.focus();
         return false;
     }
     // initial head
-    if (!Number.isInteger(initialHead) || initialHead < 0 || initialHead >= diskSize) {
-        alert(`Initial head must be a whole number from 0 to ${diskSize - 1}.`);
+    if (isNaN(initialHead) || initialHead < 0 || initialHead >= diskSize) {
+        cscanShowError(`Initial head must be a whole number from 0 to ${diskSize - 1}.`);
         initialHeadField.focus();
         return false;
     }
     //check if direction is valid
     if (direction !== 'right' && direction !== 'left') {
-        alert('Please select a valid initial direction.');
+        cscanShowError('Please select a valid initial direction.');
         directionField.focus();
         return false;
     }
 //check if request queue is valid, also formats it into an array
-    const queueValues= rawQueue.trim().split(/[\s,]+/).map(Number);
+    const queueValues= rawQueue.trim().split(/[\s,]+/).map(cscanParseWhole);
     //check if valid integers and within disk size
-    const isValidQueue = queueValues.every(num => Number.isInteger(num) && num >= 0 && num < diskSize);
+    const isValidQueue = queueValues.length > 0 &&
+        queueValues.every(num => !isNaN(num) && num >= 0 && num < diskSize);
     if (!isValidQueue) {
-        alert(`Request queue must contain whole numbers from 0 to ${diskSize - 1}, separated by commas or spaces.`);
+        cscanShowError(`Every request must be a whole number from 0 to ${diskSize - 1}.`);
         requestQueueField.focus();
         return false;
     }
