@@ -4,6 +4,26 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LOOK - OS Scheduling Simulator</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="App-Container" style="padding:0 0 60px;">
+
+        <nav class="top-bar-navigation">
+            <a class="top-bar-navigation-item" onclick="route('0')">Menu</a>
+            <a class="top-bar-navigation-item" onclick="route('1')">About Us</a>
+        </nav>
+
+        <!-- Header -->
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-top:48px;">
+            <div style="max-width:780px;">
+                <h1 style="margin:0 0 16px; font-size:52px; letter-spacing:-.05em;">LOOK</h1>
+                <p style="margin:0; color:#667085; font-size:15px; line-height:1.8;">
+                    <b style="color:#344054;">LOOK</b> is a disk scheduling algorithm where the disk head moves in one direction, servicing requests along the way. Once it reaches the last request in that direction, it reverses and services the remaining requests, without travelling to the end of the disk. Its purpose is to reduce unnecessary head movement.
+                </p>
+            </div>
+            <a class="return-to-home" onclick="route('0')"><i class="fa-solid fa-arrow-left"></i>Return to Main Menu</a>
     <link rel="stylesheet" href="/assets/style.css" />
     <link
       rel="stylesheet"
@@ -466,6 +486,10 @@
         </div>
       </div>
     </div>
+</body>
+<script src="/core/main.js"></script>
+<script src="/core/route.js"></script>
+<script src="/algorithm_modules/look.js"></script>
   </body>
   <script src="/core/main.js"></script>
   <script src="/core/route.js"></script>

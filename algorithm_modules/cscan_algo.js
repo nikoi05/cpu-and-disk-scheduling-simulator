@@ -7,33 +7,43 @@ export function CSCAN(diskSize, initialHead, direction, requestQueue){
 //counter for the total number of seek operations
 let seekCount = 0;
 let distance, currentTrack;
-//arrays to store the order of tracks
+//arrays to store the order of requests
 let left = [];
 let right = [];
+let atHead = [];
 //final order of tracks
 let seekSequence = [];
 //tracks the each head movement
 let headMovement = [];
 
-//adding the end values per side
-left.push(0);
-right.push(diskSize - 1);
-
 //divide the requests into left and right arrays based on the initial head position
 for (let i = 0; i < requestQueue.length; i++) {
-    //if the request is less than the initial head, it goes to the left array, otherwise it goes to the right array
+    //requests at the current head are serviced immediately with zero movement
     if(requestQueue[i]< initialHead){
         left.push(requestQueue[i]);
     }
-    //if the request is greater than the initial head, it goes to the right array, otherwise it goes to the left array
-    if(requestQueue[i]> initialHead){
+    else if(requestQueue[i]> initialHead){
         right.push(requestQueue[i]);
+    }
+    else {
+        atHead.push(requestQueue[i]);
     }
 }
 
 //sor the left and right arrays
 left.sort((a, b) => a - b);
 right.sort((a, b) => a - b);
+
+//service requests already under the head before moving in either direction
+for(let i = 0; i < atHead.length; i++){
+    seekSequence.push(atHead[i]);
+    headMovement.push({
+        from: initialHead,
+        to: atHead[i],
+        distance: 0,
+        type: "Service"
+    });
+}
 
 //run the CSCAN algorithm based on the initial direction
 if (direction === 'right'){
@@ -57,6 +67,17 @@ if (direction === 'right'){
         initialHead= currentTrack;
 
     }
+    //travel to the physical end of the disk before the circular jump
+    distance = Math.abs((diskSize - 1) - initialHead);
+    headMovement.push({
+        from: initialHead,
+        to: diskSize - 1,
+        distance: distance,
+        type: "Boundary"
+    });
+    seekCount += distance;
+    initialHead = diskSize - 1;
+
     //circular Jump to the beginning of the disk
     distance = diskSize - 1;
 
@@ -107,6 +128,17 @@ if (direction === 'right'){
         seekCount += distance;
         initialHead= currentTrack;
     }
+    //travel to the physical beginning of the disk before the circular jump
+    distance = Math.abs(initialHead);
+    headMovement.push({
+        from: initialHead,
+        to: 0,
+        distance: distance,
+        type: "Boundary"
+    });
+    seekCount += distance;
+    initialHead = 0;
+
     //circular jump to the end of the disk
     distance = diskSize - 1;
       headMovement.push({
