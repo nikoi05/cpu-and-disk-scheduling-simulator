@@ -1,14 +1,26 @@
+// LOOK disk scheduling
+// Owner: Keyt Angela T. Amigleo
+
+// sample data for the Sample Data button
+import { LOOKSample } from "/algorithm_modules/sampleData.js";
+
+// LOOK: the head moves in one direction and serves the requests on the way,
+// then turns around at the last request and serves the other side.
+// It does not go to the end of the disk.
 function LOOK(arr, head, direction) {
   let left = [];
   let right = [];
   let seek_sequence = [];
 
+  // split the requests: smaller than the head goes left, bigger goes right
+  // if it is the same as the head, it is served first (distance is 0)
   for (let i = 0; i < arr.length; i++) {
     if (arr[i] < head) left.push(arr[i]);
     else if (arr[i] > head) right.push(arr[i]);
     else seek_sequence.push(arr[i]);
   }
 
+  // sort both sides from smallest to biggest
   left.sort(function (a, b) {
     return a - b;
   });
@@ -16,19 +28,17 @@ function LOOK(arr, head, direction) {
     return a - b;
   });
 
+  // the left side is flipped so the nearest request to the head comes first
   let leftNearestFirst = left.slice().reverse();
-  let rightNearestFirst = right;
 
-  let first = direction == "right" ? rightNearestFirst : leftNearestFirst;
-  let second = direction == "right" ? leftNearestFirst : rightNearestFirst;
+  // first = the side the head goes to first, second = the side after it turns around
+  let first = direction == "right" ? right : leftNearestFirst;
+  let second = direction == "right" ? leftNearestFirst : right;
 
-  let reversal = null;
-  if (first.length > 0 && second.length > 0) {
-    reversal = first[first.length - 1];
-  }
-
+  // this is the order the requests are served
   seek_sequence = seek_sequence.concat(first, second);
 
+  // add the distance from one track to the next to get the total head movement
   let seek_count = 0;
   let position = head;
   for (let i = 0; i < seek_sequence.length; i++) {
@@ -36,38 +46,37 @@ function LOOK(arr, head, direction) {
     position = seek_sequence[i];
   }
 
-  return {
-    seek_count: seek_count,
-    seek_sequence: seek_sequence,
-    reversal: reversal,
-  };
+  return { seek_count: seek_count, seek_sequence: seek_sequence };
 }
 
+// shortcut for getting an element by its id
 function lookEl(id) {
   return document.getElementById(id);
 }
 
+// shows the error message on the page
 function lookShowError(text) {
   lookEl("message").textContent = text;
 }
 
+// only accepts whole numbers (no letters, no decimals)
 function lookParseWhole(text) {
   text = String(text).trim();
   if (!/^-?\d+$/.test(text)) return NaN;
   return parseInt(text, 10);
 }
 
+// puts the results back to their starting values
 function lookClearResults() {
   lookEl("outTotal").textContent = "0";
   lookEl("outAvg").textContent = "0";
   lookEl("outServed").textContent = "0";
-  lookEl("outTime").textContent = "-";
   lookEl("outSeq").textContent = "-";
-  lookEl("outRev").textContent = "-";
   lookEl("stepTable").innerHTML = "";
   lookEl("chart").innerHTML = "";
 }
 
+// makes the table that shows each step: from, to, and how far the head moved
 function lookDrawSteps(head, sequence) {
   let html =
     '<table style="width:100%; border-collapse:collapse; font-size:14px;">';
@@ -98,6 +107,7 @@ function lookDrawSteps(head, sequence) {
   lookEl("stepTable").innerHTML = html;
 }
 
+// draws the path of the head from the starting head to each request
 function lookDrawChart(head, sequence, diskSize) {
   let w = 900,
     padL = 30,
@@ -106,7 +116,8 @@ function lookDrawChart(head, sequence, diskSize) {
     top = 30;
   let h = top + (sequence.length + 1) * rowH + 10;
   let pts = [head].concat(sequence);
-  let span = Math.max(diskSize - 1, 1); // avoids dividing by zero when diskSize = 1
+  // the 1 is so it will not divide by zero when disk size is 1
+  let span = Math.max(diskSize - 1, 1);
 
   function x(track) {
     return padL + (track / span) * (w - padL - padR);
@@ -170,13 +181,13 @@ function lookDrawChart(head, sequence, diskSize) {
   lookEl("chart").innerHTML = svg;
 }
 
+// runs when the Simulate button is clicked
 function runLook() {
   lookShowError("");
 
+  // get the values from the form
   let diskSize = lookParseWhole(lookEl("diskSize").value);
   let head = lookParseWhole(lookEl("head").value);
-  let seekText = lookEl("seekRate").value.trim();
-  let seekRate = seekText === "" ? NaN : Number(seekText);
   let direction = lookEl("direction").value;
   let raw = lookEl("requests")
     .value.split(/[\s,]+/)
@@ -184,6 +195,7 @@ function runLook() {
       return t !== "";
     });
 
+  // check the inputs, show a message and stop if something is wrong
   if (isNaN(diskSize) || diskSize < 1) {
     lookShowError("Disk size must be a whole number of at least 1.");
     return;
@@ -192,10 +204,6 @@ function runLook() {
     lookShowError(
       "Initial head must be a whole number from 0 to " + (diskSize - 1) + ".",
     );
-    return;
-  }
-  if (seekText !== "" && (isNaN(seekRate) || seekRate < 0)) {
-    lookShowError("Seek rate must be a number that is 0 or greater.");
     return;
   }
   if (raw.length < 1 || raw.length > 30) {
@@ -215,78 +223,38 @@ function runLook() {
     }
   }
 
+  // run LOOK and show the results
   let out = LOOK(arr, head, direction);
 
   lookEl("outTotal").textContent = out.seek_count;
   lookEl("outAvg").textContent = (out.seek_count / arr.length).toFixed(2);
   lookEl("outServed").textContent = arr.length;
-  lookEl("outRev").textContent = out.reversal === null ? "None" : out.reversal;
-  lookEl("outTime").textContent = isNaN(seekRate)
-    ? "-"
-    : Math.round(out.seek_count * seekRate * 100) / 100;
   lookEl("outSeq").textContent = head + " → " + out.seek_sequence.join(" → ");
 
   lookDrawSteps(head, out.seek_sequence);
   lookDrawChart(head, out.seek_sequence, diskSize);
 }
 
+// fills the form with the sample data
 function sampleLook() {
-  lookEl("diskSize").value = 200;
-  lookEl("head").value = 53;
-  lookEl("direction").value = "right";
-  lookEl("seekRate").value = 4;
-  lookEl("requests").value = "98, 183, 37, 122, 14, 124, 65, 67";
+  lookEl("diskSize").value = LOOKSample.DiskSize;
+  lookEl("head").value = LOOKSample.InitialHead;
+  lookEl("direction").value = LOOKSample.Direction;
+  lookEl("requests").value = LOOKSample.Requests.join(", ");
   lookShowError("");
 }
 
+// clears the form and the results
 function resetLook() {
   lookEl("diskSize").value = "";
   lookEl("head").value = "";
   lookEl("direction").value = "right";
-  lookEl("seekRate").value = "";
   lookEl("requests").value = "";
   lookShowError("");
   lookClearResults();
 }
 
-function initLook() {
-  let needed = [
-    "diskSize",
-    "head",
-    "direction",
-    "seekRate",
-    "requests",
-    "btnRun",
-    "btnReset",
-    "btnSample",
-    "message",
-    "outTotal",
-    "outAvg",
-    "outServed",
-    "outTime",
-    "outRev",
-    "outSeq",
-    "stepTable",
-    "chart",
-  ];
-  let missing = [];
-  for (let i = 0; i < needed.length; i++) {
-    if (!document.getElementById(needed[i])) missing.push(needed[i]);
-  }
-  if (missing.length > 0) {
-    console.error(
-      "look.js: look.html is missing these ids: " + missing.join(", "),
-    );
-    return;
-  }
-
-  lookEl("btnRun").onclick = runLook;
-  lookEl("btnSample").onclick = sampleLook;
-  lookEl("btnReset").onclick = resetLook;
-}
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initLook);
-} else {
-  initLook();
-}
+// connect the buttons to their functions
+lookEl("btnRun").onclick = runLook;
+lookEl("btnSample").onclick = sampleLook;
+lookEl("btnReset").onclick = resetLook;
