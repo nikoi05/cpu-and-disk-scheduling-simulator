@@ -200,6 +200,15 @@ function resetFields() {
     document.getElementById('cscan-initialHead').value = '67';
     document.getElementById('cscan-initialDirection').value = 'right';
     document.getElementById('cscan-request-queue').value = '98,183,37,122,14,124,65,67';
+
+    //reset results
+    document.getElementById('cscan-total-head-movement').textContent = "0";
+    document.getElementById('cscan-average-seek-distance').textContent = "0";
+    document.getElementById('cscan-requests-served').textContent = "0";
+    document.getElementById('cscan-seek-sequence').textContent = "-";
+    document.getElementById('cscan-visualization-canvas').innerHTML=" ";
+    document.querySelector('#cscan-result-table tbody').innerHTML=" ";
+
 }
 
 //validates the input fields and returns the validated values or if invalid, it returns false and shows an alert message
