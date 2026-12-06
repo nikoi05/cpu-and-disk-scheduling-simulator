@@ -3,11 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/cscan.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>C-SCAN · OS Scheduling Simulator</title>
 </head>
 <body>
-    c-scan
+    <div class="App-Container">
+        <nav class="top-bar-navigation">
+            <a class="top-bar-navigation-item" onclick="route('0')">Menu</a>
+            <a class="top-bar-navigation-item" onclick="route('1')">About Us</a>
+        </nav>
+
+        <main class="Main-Content cscan-page">
+            <div class="cscan-heading">
+                <div class="Main-Content-Header">
+                    <div class="cscan-title-row">
+                        <h1>Circular SCAN (C-SCAN)</h1>
+                        <a class="return-to-home" onclick="route('0')"><i class="fa-solid fa-arrow-left"></i>Return to Main Menu</a>
+                    </div>
+                    <p class="c-scan-desc"><span><b>C-SCAN (Circular SCAN) </b></span>is a disk scheduling algorithm where the disk head moves in one direction, processing requests along the way. Once it reaches the end of the disk, it returns to the beginning and continues servicing requests in the same direction. Its purpose is to provide a more uniform waitim times and efficient disk scheduling.</p>
+                </div>
+            </div>
+            <div class="Simulation-Ccontent">
+            <div class="Control-Panel">
+                <div class="Panel-title">Simulation Input</div>
+                <div class="input-fields">
+                    <div class="Label">
+                        <label for="cscan-diskSize">Disk Size (N)<span class="required">*</span></label>
+                        <input id="cscan-diskSize" type="number" placeholder="Enter Disk Size" min="1" required value="200">
+                    </div>
+                </div>
+                 <div class="input-fields">
+                    <div class="Label">
+                        <label for="cscan-initialHead">Initial Head<span class="required">*</span></label>
+                        <input id="cscan-initialHead" type="number" placeholder="Enter Initial Head" min="0" required value="67">
+                    </div>
+                </div>
+                 <div class="input-fields">
+                    <div class="Label">
+                        <label for="cscan-initialDirection">Initial Direction<span class="required">*</span></label>
+                        <select id="cscan-initialDirection" required>
+                            <option value="right">Right/higher cylinders</option>
+                            <option value="left">Left/lower cylinders</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-fields">
+                    <div class="Label">
+                        <label for="cscan-request-queue">Request Queue<span class="required">*</span></label>
+                        <textarea id="cscan-request-queue" placeholder="Enter Request Queue (comma-separated)" required>98,183,37,122,14,124,65,67</textarea>
+                    </div>
+                    <p class="hint">Requests may be comma- or space-separated. Duplicate cylinders are intentionally preserved.</p>
+                </div>
+                <div class="Control-Buttons">
+                    <button id="cscan-simulate-btn" class="simulate-btn">Simulate</button>
+                    <button id="cscan-reset-btn" class="reset-btn">Reset</button>
+                    <button id="cscan-sample-btn" class="sample-btn">Sample Data</button>
+                </div>
+            </div>
+            </div>
+            <section id="cscan-active-state" class="Simulation-Results">
+                <div id="cscan-results-title" class="Panel-title">Simulation Results</div>
+                <div class="results-content">
+                    <div class="results-item">
+                        <span class="results-label">Total Head Movement:</span>
+                        <span id="cscan-total-head-movement" class="results-value">0</span>
+                    </div>
+                    <div class="results-item">
+                        <span class="results-label">Average Seek Distance:</span>
+                        <span id="cscan-average-seek-distance" class="results-value">0</span>
+                    </div>
+                     <div class="results-item">
+                        <span class="results-label">Request Served</span>
+                        <span id="cscan-requests-served" class="results-value">0</span>
+                    </div>
+                    <div class="results-item results-item-wide">
+                        <span class="results-label">Seek Sequence:</span>
+                        <span id="cscan-seek-sequence" class="results-value">-</span>
+                    </div>
+                    <div class="result-visual">
+                        <div class="result-visual-title">Seek Sequence Visualization</div>
+                        <div class="result-visual-content">
+                            <div id="cscan-visualization-canvas"></div>
+                        </div>
+                    </div>
+                    <div class="result-table">
+                        <h3 class="result-table-title">Movement Breakdown</h3>
+                        <div class="result-table-wrap">
+                            <table id="cscan-result-table">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Distance</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="MovementTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
 </body>
 <script src="/core/main.js"></script>
 <script src="/core/route.js"></script>
+<script type="module" src="/core/cscan.js"></script>
 </html>

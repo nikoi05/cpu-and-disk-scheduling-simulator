@@ -9,10 +9,10 @@
 </head>
 <body>
     <div class="App-Container">
-        <div class="top-bar-navigation">
+        <nav class="top-bar-navigation">
             <a class="top-bar-navigation-item" onclick="route('0')">Menu</a>
             <a class="top-bar-navigation-item" onclick="route('1')">About Us</a>
-        </div>
+        </nav>
         <div class="Main-Content">
             <div class="content-heading">
                 <p class="section-eyebrow">SIMULATION MODULES</p>
@@ -21,13 +21,13 @@
             <div class="card-container">
                 <h2>CPU Scheduling</h2>
                  <div class="main-card">
-                FCFS
-                <p>description</p>
+                FIRST COME FIRST SERVE (FCFS)
+                <p>Executes processes strictly in the order they arrive in the ready queue, operating non-preemptively until each process finishes its CPU burst.</p>
                 <a onclick="schedulingRoute('fcfs')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="main-card">
-                PRIO
-                <p>description</p>
+                PREEMPTIVE PRIO (P-PRIO)
+                <p>Assigns each process a priority rank and immediately preempts the running process if a newly arriving process has a higher priority.</p>
                 <a onclick="schedulingRoute('prio')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             </div>
@@ -36,11 +36,11 @@
                 <h2>Disk Scheduling</h2>
                   <div class="main-card">
                 LOOK
-                <p>description</p>
+                <p>moves the read/write head in one direction to service requests, then reverses immediately after hitting the last request in that direction instead of traveling all the way to the physical edge of the disk</p>
                 <a onclick="schedulingRoute('look')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
             <div class="main-card">
-                C-SCAN
+                CIRCULAR SCAN (C-SCAN)
                 <p>Sweeps the read/write head in one direction to the physical disk boundary (0 or N − 1), jumps to the opposite end, and continues servicing requests in the same direction.</p>
                 <a onclick="schedulingRoute('c-scan')">Open Simulation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
