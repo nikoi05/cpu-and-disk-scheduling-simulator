@@ -1,7 +1,7 @@
 
 const FCFS = {
-    MAX_VALUE: 1000000,
-    MAX_PROCESSES: 200,
+    MAX_VALUE: 250,
+    MAX_PROCESSES: 30,
 
     
     parseWhole: function (rawValue, label, minValue) {
@@ -163,16 +163,16 @@ const FCFS = {
 
     sampleData: function () {
         return [
-            { pid: 1, arrival: 2, burst: 4 },
-            { pid: 2, arrival: 3, burst: 3 },
-            { pid: 3, arrival: 3, burst: 2 },
-            { pid: 4, arrival: 15, burst: 3 },
-            { pid: 5, arrival: 16, burst: 2 },
-            { pid: 6, arrival: 17, burst: 1 },
-            { pid: 7, arrival: 18, burst: 4 },
-            { pid: 8, arrival: 30, burst: 2 },
-            { pid: 9, arrival: 31, burst: 3 },
-            { pid: 10, arrival: 32, burst: 2 }
+            { pid: 1, arrival: 17, burst: 15 },
+            { pid: 2, arrival: 3, burst: 8 },
+            { pid: 3, arrival: 1, burst: 23 },
+            { pid: 4, arrival: 10, burst: 14 },
+            { pid: 5, arrival: 11, burst: 20 },
+            { pid: 6, arrival: 9, burst: 10 },
+            { pid: 7, arrival: 18, burst: 11 },
+            { pid: 8, arrival: 13, burst: 22 },
+            { pid: 9, arrival: 15, burst: 11 },
+            { pid: 10, arrival:18, burst: 12 }
         ];
     }
 };
