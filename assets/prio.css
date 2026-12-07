@@ -300,25 +300,25 @@
 }
 
 /* Gantt chart */
+/* Gantt chart */
 .prio-chart {
-  min-height: 150px;
+  min-height: 120px;
   background: #fafbfd;
   border: 1px solid #e5eaf1;
   border-radius: 16px;
-  padding: 16px;
-  overflow-x: auto;
+  padding: 20px 24px;
 }
 
 .gantt {
   display: flex;
-  width: max-content;
+  width: 100%;
   height: 46px;
-  margin: 10px 20px 36px;
+  margin: 6px 0 28px;
 }
 
 .gantt-block {
   position: relative;
-  flex: none;
+  min-width: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -327,7 +327,7 @@
   border-right: 2px solid #fff;
   border-radius: 6px;
   color: #fff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
 }
 

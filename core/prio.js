@@ -90,15 +90,14 @@ function prioDrawTable(result) {
 
 function prioDrawGantt(gantt) {
   const total = gantt[gantt.length - 1].end;
-  const unit = Math.max(28, Math.min(60, Math.floor(820 / total)));
 
   let html = '<div class="gantt">';
   gantt.forEach((g) => {
-    const width = (g.end - g.start) * unit;
+    const duration = g.end - g.start;
     const isIdle = g.pid === null;
     const label = isIdle ? "Idle" : `P${g.pid}`;
     html +=
-      `<div class="gantt-block${isIdle ? " idle" : ""}" style="width: ${width}px;">` +
+      `<div class="gantt-block${isIdle ? " idle" : ""}" style="flex: ${duration} 1 0%;" title="${label} (${g.start}–${g.end})">` +
       `${label}<span class="gantt-time">${g.start}</span>` +
       `</div>`;
   });
