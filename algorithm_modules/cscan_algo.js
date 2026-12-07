@@ -34,6 +34,11 @@ for (let i = 0; i < requestQueue.length; i++) {
 left.sort((a, b) => a - b);
 right.sort((a, b) => a - b);
 
+//include the starting head position when it is not also a request
+if (atHead.length === 0) {
+    seekSequence.push(initialHead);
+}
+
 //service requests already under the head before moving in either direction
 for(let i = 0; i < atHead.length; i++){
     seekSequence.push(atHead[i]);
@@ -76,6 +81,7 @@ if (direction === 'right'){
         type: "Boundary"
     });
     seekCount += distance;
+    seekSequence.push(diskSize - 1);
     initialHead = diskSize - 1;
 
     //circular Jump to the beginning of the disk
@@ -87,6 +93,7 @@ if (direction === 'right'){
         distance: distance,
         type: " Circular Jump"
     });
+    seekSequence.push(0);
     // jump to the beginning of the disk
     initialHead = 0;
     //adds the distance from the last track to the beginning of the disk to the total seek count
@@ -137,6 +144,7 @@ if (direction === 'right'){
         type: "Boundary"
     });
     seekCount += distance;
+    seekSequence.push(0);
     initialHead = 0;
 
     //circular jump to the end of the disk
@@ -147,6 +155,7 @@ if (direction === 'right'){
             distance: distance,
             type: "Circular Jump"
         });
+    seekSequence.push(diskSize - 1);
   
     initialHead = diskSize - 1;
     seekCount += distance;
@@ -165,8 +174,7 @@ if (direction === 'right'){
         seekSequence.push(currentTrack)
         seekCount += distance;
         initialHead= currentTrack;
-    }
-    //calculates the average 
+    } 
    
 }
 
