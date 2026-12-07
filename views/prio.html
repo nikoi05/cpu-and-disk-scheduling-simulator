@@ -9,23 +9,20 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   </head>
   <body>
-    <div class="App-Container" style="padding: 30px 0 60px">
+    <div class="App-Container prio-page">
       <!-- Header -->
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap">
-        <div style="max-width: 780px">
-          <h1 style="margin: 0 0 16px; font-size: 52px; letter-spacing: -0.05em">Priority</h1>
-          <p style="margin: 0; color: #667085; font-size: 15px; line-height: 1.8">
-            <b style="color: #344054">Priority (Preemptive)</b> is a CPU scheduling algorithm that gives the CPU to
-            the ready process with the highest priority, where a lower number means a higher priority. If a new
-            process arrives with a strictly higher priority than the one running, it takes the CPU right away and the
-            running process returns to the ready queue. Ties go to the earlier arrival, then the lower PID.
+      <div class="prio-header">
+        <div class="prio-header-text">
+          <h1 class="prio-title">Priority</h1>
+          <p class="prio-desc">
+            <b>Priority (Preemptive)</b> is a CPU scheduling algorithm that gives the CPU to the ready process with the
+            highest priority, where a lower number means a higher priority. If a new process arrives with a strictly
+            higher priority than the one running, it takes the CPU right away and the running process returns to the
+            ready queue. Ties go to the earlier arrival, then the lower PID.
           </p>
         </div>
-        <button
-          onclick="route('0')"
-          style="display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; background: #fff; border: 1px solid #e5eaf1; border-radius: 10px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer"
-        >
-          <i class="fa-solid fa-arrow-left" style="color: #e96242"></i> Return to Home
+        <button type="button" class="prio-back" onclick="route('0')">
+          <i class="fa-solid fa-arrow-left"></i> Return to Home
         </button>
       </div>
 
@@ -37,15 +34,15 @@
           <label class="prio-label">PROCESSES <span>*</span></label>
           <div class="prio-colhead"><div>PID</div><div>ARRIVAL</div><div>BURST</div><div>PRIORITY</div><div></div></div>
           <div id="rows"></div>
-          <button id="btnAdd" class="prio-add"><i class="fa-solid fa-plus"></i> Add Process</button>
+          <button type="button" id="btnAdd" class="prio-add"><i class="fa-solid fa-plus"></i> Add Process</button>
           <p class="prio-hint">
             Up to 30 processes, with whole-number values up to 250. Lower priority number = higher priority.
           </p>
 
           <div class="prio-actions">
-            <button id="btnRun" class="prio-run">Simulate</button>
-            <button id="btnReset" class="prio-ghost">Reset</button>
-            <button id="btnSample" class="prio-ghost">Sample Data</button>
+            <button type="button" id="btnRun" class="prio-run">Simulate</button>
+            <button type="button" id="btnReset" class="prio-ghost">Reset</button>
+            <button type="button" id="btnSample" class="prio-ghost">Sample Data</button>
           </div>
           <p id="message" class="prio-message"></p>
         </div>
@@ -76,8 +73,8 @@
       </div>
     </div>
 
-  <script src="/core/main.js"></script>
-  <script src="/core/route.js"></script>
-  <script src="/algorithm_modules/prio.js"></script>
+    <script src="/core/main.js"></script>
+    <script src="/core/route.js"></script>
+    <script type="module" src="/core/prio.js"></script>
   </body>
 </html>
