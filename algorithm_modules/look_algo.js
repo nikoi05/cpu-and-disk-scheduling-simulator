@@ -4,6 +4,7 @@
 // LOOK: the head moves in one direction and serves the requests along the way.
 // When it reaches the last request in that direction, it turns around and serves the requests on the other side.
 // It does not go all the way to the end of the disk.
+// It uses the same inputs and outputs as CSCAN so both modules work the same way.
 export function LOOK(diskSize, initialHead, direction, requestQueue) {
   let seekCount = 0;
   let left = [];
