@@ -1,0 +1,353 @@
+/* prio.css - styles for views/prio.html (all classes prefixed with "prio-" or "gantt") */
+
+.prio-page {
+  padding: 30px 0 60px;
+}
+
+/* Header */
+.prio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.prio-header-text {
+  max-width: 780px;
+}
+
+.prio-title {
+  margin: 0 0 16px;
+  font-size: 52px;
+  letter-spacing: -0.05em;
+}
+
+.prio-desc {
+  margin: 0;
+  color: #667085;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.prio-desc b {
+  color: #344054;
+}
+
+.prio-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.prio-back i {
+  color: #e96242;
+}
+
+.prio-back:hover {
+  background: #f9fafb;
+}
+
+/* Main two-column layout */
+.prio-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 44px;
+  align-items: flex-start;
+}
+
+.prio-panel {
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #e5eaf1;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 18px 40px rgba(27, 42, 72, 0.07);
+}
+
+.prio-input-panel {
+  flex: 0 0 410px;
+  max-width: 100%;
+}
+
+.prio-results-panel {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+.prio-panel-title {
+  margin: 0 0 22px;
+  font-size: 16px;
+}
+
+.prio-section-title {
+  margin: 30px 0 14px;
+  font-size: 16px;
+}
+
+/* Input table */
+.prio-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475467;
+  letter-spacing: 0.03em;
+}
+
+.prio-label span {
+  color: #ff7958;
+}
+
+.prio-colhead {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 30px;
+  gap: 8px;
+  margin: 10px 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475467;
+  letter-spacing: 0.03em;
+}
+
+.prio-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 30px;
+  gap: 8px;
+  margin-bottom: 8px;
+  align-items: center;
+}
+
+.prio-row input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px;
+  background: #f9fafb;
+  border: 1px solid #e5eaf1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.prio-row input:focus {
+  outline: none;
+  border-color: #ff7958;
+  background: #fff;
+}
+
+.prio-del {
+  background: transparent;
+  border: none;
+  color: #98a2b3;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.prio-del:hover {
+  color: #dc2626;
+}
+
+.prio-add {
+  padding: 8px 0;
+  margin-bottom: 6px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #344054;
+  cursor: pointer;
+}
+
+.prio-add i {
+  color: #e96242;
+}
+
+.prio-hint {
+  margin: 0 0 22px;
+  font-size: 12px;
+  color: #667085;
+  line-height: 1.6;
+}
+
+/* Action buttons and error message */
+.prio-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.prio-run {
+  padding: 14px 28px;
+  background: #ff7958;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.prio-run:hover {
+  background: #e96242;
+}
+
+.prio-ghost {
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #344054;
+  cursor: pointer;
+}
+
+.prio-ghost:hover {
+  background: #f9fafb;
+}
+
+.prio-message {
+  margin: 16px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #dc2626;
+  white-space: pre-line;
+}
+
+/* Result summary cards */
+.prio-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.prio-stat {
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: #fff;
+}
+
+.prio-stat-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475467;
+}
+
+.prio-stat-value {
+  font-size: 24px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+.prio-order {
+  margin-top: 14px;
+}
+
+.prio-order-text {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 12px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+/* Process Metrics table */
+.prio-table-box {
+  border: 1px solid #e5eaf1;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #fff;
+  overflow-x: auto;
+}
+
+.prio-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.prio-table th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: #475467;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5eaf1;
+}
+
+.prio-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f2f4f7;
+  font-weight: 600;
+}
+
+.prio-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Gantt chart */
+.prio-chart {
+  min-height: 150px;
+  background: #fafbfd;
+  border: 1px solid #e5eaf1;
+  border-radius: 16px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.gantt {
+  display: flex;
+  width: max-content;
+  height: 46px;
+  margin: 10px 20px 36px;
+}
+
+.gantt-block {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #ff7958;
+  border-right: 2px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.gantt-block.idle {
+  background: #eef1f6;
+  color: #667085;
+}
+
+.gantt-end {
+  position: relative;
+  flex: none;
+  width: 0;
+}
+
+.gantt-time {
+  position: absolute;
+  top: 54px;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 11px;
+  font-weight: 700;
+  color: #475467;
+}

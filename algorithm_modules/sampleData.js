@@ -20,3 +20,10 @@ export const LOOKSample = {
         5, 130, 48, 175, 88,
         145, 20, 100, 195, 70]
 }
+
+export const PRIOSample = [
+  { pid: 1, arrival: 0, burst: 8, priority: 3 },
+  { pid: 2, arrival: 1, burst: 4, priority: 1 },
+  { pid: 3, arrival: 2, burst: 2, priority: 4 },
+  { pid: 4, arrival: 3, burst: 5, priority: 2 },
+];
