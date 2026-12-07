@@ -192,13 +192,6 @@ function validateFields() {
     return false;
   }
 
-  // check if the direction is either left or right
-  if (direction !== "right" && direction !== "left") {
-    showError("Please select a valid initial direction.");
-    directionField.focus();
-    return false;
-  }
-
   // separate the requests using commas or spaces, then convert them into numbers
   const requestQueue = requestQueueField.value
     .trim()
