@@ -1,93 +1,119 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LOOK - OS Scheduling Simulator</title>
     <link rel="stylesheet" href="/assets/style.css">
+    <link rel="stylesheet" href="/assets/look.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <title>LOOK · OS Scheduling Simulator</title>
 </head>
 <body>
-    <div class="App-Container" style="padding:0 0 60px;">
-
+    <div class="App-Container">
         <nav class="top-bar-navigation">
             <a class="top-bar-navigation-item" onclick="route('0')">Menu</a>
             <a class="top-bar-navigation-item" onclick="route('1')">About Us</a>
         </nav>
 
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap; margin-top:48px;">
-            <div style="max-width:780px;">
-                <h1 style="margin:0 0 16px; font-size:52px; letter-spacing:-.05em;">LOOK</h1>
-                <p style="margin:0; color:#667085; font-size:15px; line-height:1.8;">
-                    <b style="color:#344054;">LOOK</b> is a disk scheduling algorithm where the disk head moves in one direction, servicing requests along the way. Once it reaches the last request in that direction, it reverses and services the remaining requests, without travelling to the end of the disk. Its purpose is to reduce unnecessary head movement.
-                </p>
-            </div>
-            <a class="return-to-home" onclick="route('0')"><i class="fa-solid fa-arrow-left"></i>Return to Main Menu</a>
-        </div>
-
-        <div style="display:flex; flex-wrap:wrap; gap:24px; margin-top:44px; align-items:flex-start;">
-
-            <div style="flex:0 0 410px; max-width:100%; background:#fff; border:1px solid #e5eaf1; border-radius:20px; padding:30px; box-shadow:0 18px 40px rgba(27,42,72,.07);">
-                <h2 style="margin:0 0 22px; font-size:16px;">Simulation Input</h2>
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">DISK SIZE (N) <span style="color:#ff7958;">*</span></label>
-                <input id="diskSize" type="number" min="1" placeholder="200" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">INITIAL HEAD <span style="color:#ff7958;">*</span></label>
-                <input id="head" type="number" min="0" placeholder="67" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">INITIAL DIRECTION <span style="color:#ff7958;">*</span></label>
-                <select id="direction" style="width:100%; padding:14px; margin:10px 0 22px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px;">
-                    <option value="right">Right</option>
-                    <option value="left">Left</option>
-                </select>
-
-                <label style="display:block; font-size:11px; font-weight:700; color:#475467; letter-spacing:.03em;">REQUEST QUEUE <span style="color:#ff7958;">*</span></label>
-                <textarea id="requests" rows="3" placeholder="82, 170, 43, 140, 24" style="width:100%; padding:14px; margin:10px 0 6px; background:#f9fafb; border:1px solid #e5eaf1; border-radius:10px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
-                <p style="margin:0 0 22px; font-size:12px; color:#667085; line-height:1.6;">Requests may be comma- or space-separated (max 30). Duplicate cylinders are preserved.</p>
-
-                <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                    <button id="btnRun" style="padding:14px 28px; background:#ff7958; color:#fff; border:none; border-radius:10px; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer;">Simulate</button>
-                    <button id="btnReset" style="padding:14px 18px; background:transparent; border:none; font-family:inherit; font-size:13px; font-weight:800; color:#344054; cursor:pointer;">Reset</button>
-                    <button id="btnSample" style="padding:14px 18px; background:transparent; border:none; font-family:inherit; font-size:13px; font-weight:800; color:#344054; cursor:pointer;">Sample Data</button>
+        <main class="Main-Content look-page">
+            <div class="look-heading">
+                <div class="Main-Content-Header">
+                    <div class="look-title-row">
+                        <h1>LOOK</h1>
+                        <a class="return-to-home" onclick="route('0')"><i class="fa-solid fa-arrow-left"></i>Return to Main Menu</a>
+                    </div>
+                    <p class="look-desc"><span><b>LOOK </b></span>is a disk scheduling algorithm where the disk head moves in one direction, servicing requests along the way. Once it reaches the last request in that direction, it turns around and services the remaining requests, without travelling to the end of the disk. Its purpose is to reduce unnecessary head movement.</p>
                 </div>
-                <p id="message" style="margin:16px 0 0; font-size:13px; line-height:1.6; color:#dc2626;"></p>
             </div>
-
-            <div style="flex:1 1 560px; min-width:0; background:#fff; border:1px solid #e5eaf1; border-radius:20px; padding:30px; box-shadow:0 18px 40px rgba(27,42,72,.07);">
-                <h2 style="margin:0 0 22px; font-size:16px;">Simulation Results</h2>
-
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:14px;">
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Total Head Movement:</div>
-                        <div id="outTotal" style="font-size:24px; font-weight:800; margin-top:12px;">0</div>
-                    </div>
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Average Seek Distance:</div>
-                        <div id="outAvg" style="font-size:24px; font-weight:800; margin-top:12px;">0</div>
-                    </div>
-                    <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; background:#fff;">
-                        <div style="font-size:12px; font-weight:700; color:#475467;">Request Served:</div>
-                        <div id="outServed" style="font-size:24px; font-weight:800; margin-top:12px;">0</div>
+            <div class="Simulation-Ccontent">
+            <div class="Control-Panel">
+                <div class="Panel-title">Simulation Input</div>
+                <div class="input-fields">
+                    <div class="Label">
+                        <label for="look-diskSize">Disk Size (N)<span class="required">*</span></label>
+                        <input id="look-diskSize" type="number" placeholder="Enter Disk Size" min="1" required>
                     </div>
                 </div>
-
-                <div style="border:1px solid #e5eaf1; border-radius:12px; padding:16px 18px; margin-top:14px; background:#fff;">
-                    <div style="font-size:12px; font-weight:700; color:#475467;">Seek Sequence:</div>
-                    <div id="outSeq" style="font-size:15px; font-weight:700; margin-top:12px; line-height:1.7; word-break:break-word;">-</div>
+                <div class="input-fields">
+                    <div class="Label">
+                        <label for="look-initialHead">Initial Head<span class="required">*</span></label>
+                        <input id="look-initialHead" type="number" placeholder="Enter Initial Head" min="0" required>
+                    </div>
                 </div>
-
-                <h2 style="margin:30px 0 14px; font-size:16px;">Seek Sequence Visualization</h2>
-                <div id="chart" style="min-height:320px; background:#fafbfd; border:1px solid #e5eaf1; border-radius:16px; padding:16px; overflow-x:auto;"></div>
-
-                <h2 style="margin:30px 0 14px; font-size:16px;">Head Movement per Step</h2>
-                <div id="stepTable" style="border:1px solid #e5eaf1; border-radius:12px; padding:8px 12px; background:#fff; overflow-x:auto;"></div>
-
+                <div class="input-fields">
+                    <div class="Label">
+                        <label for="look-initialDirection">Initial Direction<span class="required">*</span></label>
+                        <select id="look-initialDirection" required>
+                            <option value="right">Right/higher cylinders</option>
+                            <option value="left">Left/lower cylinders</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-fields">
+                    <div class="Label">
+                        <label for="look-request-queue">Request Queue<span class="required">*</span></label>
+                        <textarea id="look-request-queue" placeholder="Enter Request Queue (comma-separated)" required></textarea>
+                    </div>
+                    <p class="hint">Requests may be comma- or space-separated. Duplicate cylinders are intentionally preserved.</p>
+                </div>
+                <div class="Control-Buttons">
+                    <button id="look-simulate-btn" class="simulate-btn">Simulate</button>
+                    <button id="look-reset-btn" class="reset-btn">Reset</button>
+                    <button id="look-sample-btn" class="sample-btn">Sample Data</button>
+                </div>
+                <p id="look-message" class="error-message"></p>
             </div>
-        </div>
+            </div>
+            <section id="look-active-state" class="Simulation-Results">
+                <div id="look-results-title" class="Panel-title">Simulation Results</div>
+                <div class="results-content">
+                    <div class="results-item">
+                        <span class="results-label">Total Head Movement:</span>
+                        <span id="look-total-head-movement" class="results-value">0</span>
+                    </div>
+                    <div class="results-item">
+                        <span class="results-label">Average Seek Distance:</span>
+                        <span id="look-average-seek-distance" class="results-value">0</span>
+                    </div>
+                    <div class="results-item">
+                        <span class="results-label">Request Served</span>
+                        <span id="look-requests-served" class="results-value">0</span>
+                    </div>
+                    <div class="results-item results-item-wide">
+                        <span class="results-label">Seek Sequence:</span>
+                        <span id="look-seek-sequence" class="results-value">-</span>
+                    </div>
+                    <div class="result-visual">
+                        <div class="result-visual-title">Seek Sequence Visualization</div>
+                        <div class="result-visual-content">
+                            <div id="look-visualization-canvas"></div>
+                        </div>
+                    </div>
+                    <div class="result-table">
+                        <h3 class="result-table-title">Movement Breakdown</h3>
+                        <div class="result-table-wrap">
+                            <table id="look-result-table">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Distance</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="look-movement-table">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
     </div>
 </body>
 <script src="/core/main.js"></script>
 <script src="/core/route.js"></script>
-<script type="module" src="/algorithm_modules/look.js"></script>
+<script type="module" src="/core/look.js"></script>
 </html>
